@@ -26,21 +26,34 @@
   .stars,.dust,.petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
   .star{position:absolute;width:6px;height:6px;border-radius:50%;background:#fffceb;box-shadow:0 0 8px 3px rgba(255,246,207,.84);animation:twinkle var(--dur,4s) ease-in-out infinite;animation-delay:var(--d,0s)}
   @keyframes twinkle{0%,100%{opacity:.15;scale:.6}50%{opacity:1;scale:1.25}}
-  .nebula{position:absolute;border-radius:50%;filter:blur(46px);opacity:.45;animation:drift var(--dur,22s) ease-in-out infinite alternate}
+  .nebula{position:absolute;border-radius:50%;filter:blur(46px);opacity:.60;animation:drift var(--dur,22s) ease-in-out infinite alternate}
   .nebula.n1{width:48vw;height:32vw;left:-9vw;top:18%;background:#ff9fd6}
   .nebula.n2{width:54vw;height:34vw;right:-13vw;top:44%;background:#71e2ef;animation-delay:-8s}
   .nebula.n3{width:42vw;height:23vw;left:24%;bottom:-11vw;background:#c3a7ff;animation-delay:-15s}
   @keyframes drift{to{translate:4vw -3vh;scale:1.12}}
   .clouds{position:absolute;left:-8%;right:-8%;bottom:-8%;height:34%;z-index:2;pointer-events:none;filter:blur(12px);opacity:.76;
     background:radial-gradient(30% 50% at 18% 71%,#fff5fb 0%,rgba(255,245,251,0) 100%),radial-gradient(36% 56% at 48% 75%,#ffedf9 0%,rgba(255,237,249,0) 100%),radial-gradient(34% 58% at 79% 70%,#f4f0ff 0%,rgba(244,240,255,0) 100%)}
-  #scene{position:fixed;inset:0;width:100%;height:100%;z-index:3;display:block;outline:none;touch-action:none;cursor:grab}
+  #scene{position:fixed;inset:0;width:100%;height:100%;z-index:3;display:block;outline:none;touch-action:none;cursor:grab;filter:saturate(1.12) contrast(1.045) brightness(1.03);transition:filter .28s ease}
   #scene:active{cursor:grabbing}
+  #scene.cute{filter:saturate(1.23) contrast(1.06) brightness(1.075)}
+  .orbit{position:fixed;z-index:2;pointer-events:none;left:50%;top:46%;width:min(94vw,600px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;mix-blend-mode:screen;opacity:.56;filter:drop-shadow(0 0 9px rgba(255,230,248,.74));animation:orbit 36s linear infinite;background:conic-gradient(from 0deg,rgba(255,231,181,.08),rgba(255,197,233,.8) 12%,transparent 28%,rgba(191,224,255,.78) 48%,transparent 64%,rgba(255,230,172,.75) 84%,rgba(255,231,181,.08));-webkit-mask:radial-gradient(circle,transparent 0 57%,#000 57.3% 57.8%,transparent 58.1% 65%,#000 65.3% 65.8%,transparent 66.1%);mask:radial-gradient(circle,transparent 0 57%,#000 57.3% 57.8%,transparent 58.1% 65%,#000 65.3% 65.8%,transparent 66.1%)}
+  @keyframes orbit{to{rotate:360deg}}
+  #cuteGlow{position:fixed;z-index:2;pointer-events:none;left:50%;top:46%;width:min(108vw,740px);aspect-ratio:.82;translate:-50% -50%;border-radius:50%;opacity:0;filter:blur(24px);background:radial-gradient(ellipse,rgba(255,225,151,.82) 0%,rgba(255,169,222,.60) 34%,rgba(209,173,255,.25) 58%,transparent 76%);transition:opacity .22s ease;mix-blend-mode:screen}
   .vignette{position:fixed;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 45%,rgba(48,52,108,.21) 100%)}
   .top{position:fixed;z-index:8;top:calc(14px + env(safe-area-inset-top));left:clamp(16px,3.4vw,50px);right:clamp(16px,3.4vw,50px);display:flex;align-items:center;justify-content:space-between;pointer-events:none}
   .brand{display:flex;align-items:center;gap:9px;color:#26436b;text-decoration:none;pointer-events:auto;text-shadow:0 1px 10px rgba(255,249,224,.8)}
   .brand svg{width:30px;height:30px;color:#d35685;filter:drop-shadow(0 0 8px rgba(255,232,240,.9))}
   .brand b{display:block;font-size:17px;letter-spacing:.2em;font-weight:700}.brand small{display:block;font-family:Georgia,serif;font-size:7.5px;letter-spacing:.21em;margin-top:3px;font-weight:600}
   .toplink{pointer-events:auto;text-decoration:none;color:#28406f;padding:8px 13px;border-radius:99px;font-size:11px;letter-spacing:.07em;background:rgba(255,249,235,.45);border:1px solid rgba(255,255,246,.7);backdrop-filter:blur(13px);box-shadow:0 5px 20px rgba(82,61,119,.12)}
+  .top-actions{display:flex;align-items:center;gap:7px;pointer-events:none}
+  .musicbtn{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;color:#8a3d73;padding:8px 12px;border-radius:99px;font-size:11px;letter-spacing:.07em;background:rgba(255,238,248,.52);border:1px solid rgba(255,243,251,.82);backdrop-filter:blur(13px);box-shadow:0 5px 20px rgba(115,63,131,.13);transition:background .2s,transform .2s}
+  .musicbtn:hover{transform:translateY(-1px);background:rgba(255,242,250,.81)}
+  .musicbtn .bars{display:inline-flex;align-items:flex-end;gap:2px;height:12px}
+  .musicbtn .bars i{display:block;width:2.5px;height:4px;border-radius:3px;background:#c55d9e;transform-origin:bottom}
+  .musicbtn.on .bars i{animation:eq .6s ease-in-out infinite alternate}
+  .musicbtn.on .bars i:nth-child(1){height:6px;animation-delay:-.2s}.musicbtn.on .bars i:nth-child(2){height:11px;animation-delay:-.45s}.musicbtn.on .bars i:nth-child(3){height:8px;animation-delay:-.07s}
+  .musicbtn.off{color:#6a6389;background:rgba(242,240,252,.4)}.musicbtn.off .bars i{height:3px;background:#8c86a3}
+  @keyframes eq{0%{transform:scaleY(.32)}100%{transform:scaleY(1)}}
   .intro{position:fixed;z-index:8;top:calc(84px + env(safe-area-inset-top));left:clamp(18px,3.7vw,60px);pointer-events:none;text-shadow:0 1px 0 rgba(255,255,255,.5),0 0 24px rgba(255,244,255,.7)}
   .intro .small{font-size:10px;letter-spacing:.29em;color:rgba(41,58,110,.75);display:flex;align-items:center;gap:10px;margin:0 0 8px}
   .intro .small:before{content:"";width:26px;height:1px;background:rgba(41,58,110,.5)}
@@ -79,35 +92,40 @@
   @keyframes pop{0%{opacity:.95;translate:0 0;rotate:0deg;scale:.4}100%{opacity:0;translate:var(--dx) var(--dy);rotate:var(--rot);scale:1.1}}
   .heart{position:absolute;font-family:Georgia,serif;color:#ffcbdf;font-size:20px;text-shadow:0 0 10px #fff,0 0 18px #ffb5d9;pointer-events:none;animation:pop var(--dur,.95s) cubic-bezier(.19,.68,.33,1) forwards}
   @media (max-width:760px){
-    .top{top:calc(12px + env(safe-area-inset-top));left:16px;right:14px}.brand svg{width:25px;height:25px}.brand b{font-size:14px}.brand small{font-size:6.3px}.toplink{font-size:10px;padding:7px 10px}
+    .top{top:calc(12px + env(safe-area-inset-top));left:14px;right:12px}.brand svg{width:25px;height:25px}.brand b{font-size:14px}.brand small{font-size:6.3px}.toplink{font-size:10px;padding:7px 9px}.top-actions{gap:5px}.musicbtn{font-size:10px;padding:7px 9px;gap:4px}
     .intro{top:calc(67px + env(safe-area-inset-top));left:19px}.intro .small{font-size:8px;letter-spacing:.2em;margin-bottom:6px}.intro h1{font-size:28px}.intro p{font-size:10px;letter-spacing:.06em;margin-top:5px}
     .moon{right:-3%;top:7%;width:126px}.nebula{filter:blur(30px)}
     .speech{left:auto;right:11px;top:auto;bottom:calc(118px + env(safe-area-inset-bottom));max-width:72vw;font-size:12px;padding:8px 13px;border-radius:18px 18px 5px 18px}
-    .dock{bottom:calc(23px + env(safe-area-inset-bottom));gap:5px;padding:6px;max-width:calc(100vw - 12px)}.dock button{height:43px;padding:0 10px;font-size:10.8px;gap:3px;letter-spacing:.01em}
+    .dock{bottom:calc(23px + env(safe-area-inset-bottom));gap:4px;padding:5px;max-width:calc(100vw - 10px)}.dock button{height:43px;padding:0 8px;font-size:10.4px;gap:2px;letter-spacing:0}
     .hint{bottom:calc(82px + env(safe-area-inset-bottom));font-size:9px;padding:5px 10px}
     .credit{bottom:calc(3px + env(safe-area-inset-bottom));font-size:7px;max-width:96vw;white-space:normal}
   }
-  @media (max-width:360px){.dock button{padding:0 10px;font-size:10.5px}.intro h1{font-size:24px}}
-  @media (prefers-reduced-motion:reduce){.petal,.star,.nebula,.moon,.halo,.halo:before,.halo:after,#sky:before{animation:none!important}}
+  @media (max-width:360px){.dock button{padding:0 6px;font-size:9.8px}.intro h1{font-size:24px}.brand small{display:none}}
+  @media (prefers-reduced-motion:reduce){.petal,.star,.nebula,.moon,.halo,.halo:before,.halo:after,#sky:before,.orbit,.musicbtn.on .bars i{animation:none!important}}
 </style>
 <script type="importmap">{"imports":{"three":"../js/three.module.min.js","three/addons/":"../js/addons/"}}</script>
 </head>
 <body>
 <div id="sky"><div class="nebula n1"></div><div class="nebula n2"></div><div class="nebula n3"></div><div class="moon"></div><div class="clouds"></div></div>
+<div class="orbit" aria-hidden="true"></div><div id="cuteGlow" aria-hidden="true"></div>
 <div class="stars" id="stars"></div>
 <div class="petals" id="petals"></div>
-<canvas id="scene" tabindex="0" aria-label="粉发少女 Alf 的星梦实时互动，拖动旋转，轻触她会回应"></canvas>
+<canvas id="scene" tabindex="0" aria-label="粉发少女 Alf 的星梦实时互动，可360度自由旋转、缩放平移，轻触她会回应"></canvas>
 <div class="vignette"></div>
 <div class="fx" id="fx"></div>
 <header class="top">
   <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><path d="M16 5.4C12.6 8.5 12.6 11.7 16 14.5c3.4-2.8 3.4-6 0-9.1ZM16 26.6c-3.4-3.1-3.4-6.3 0-9.1 3.4 2.8 3.4 6 0 9.1ZM5.4 16c3.1-3.4 6.3-3.4 9.1 0-2.8 3.4-6 3.4-9.1 0ZM26.6 16c-3.1-3.4-6.3-3.4-9.1 0 2.8 3.4 6 3.4 9.1 0Z"/><circle cx="16" cy="16" r="2.5"/></g></svg><span><b>星梦来信</b><small>A LETTER FROM THE STARS</small></span></a>
-  <a class="toplink" href="../">回到原版 ↗</a>
+  <div class="top-actions">
+    <button class="musicbtn" id="musicBtn" type="button" aria-label="打开背景音乐" aria-pressed="false" title="背景音乐"><span class="bars" aria-hidden="true"><i></i><i></i><i></i></span><span>音乐</span></button>
+    <a class="toplink" href="../" aria-label="切换到原版海风来信">原版 3D ↗</a>
+  </div>
 </header>
 <section class="intro"><p class="small">给此刻的你 · TO YOU</p><h1>在星光里，<br><em>再见你一面。</em></h1><p>新朋友 Alf · 粉色的梦与微风</p></section>
 <div class="speech" id="speech" role="status" aria-live="polite"><span id="speechText"></span></div>
-<button class="hint" id="hint" type="button" tabindex="-1">拖动旋转 · 轻触她 · 她会回应你的视线</button>
+<button class="hint" id="hint" type="button" tabindex="-1">360° 自由旋转 · 双指缩放平移 · 轻触她会回应</button>
 <nav class="dock" aria-label="和 Alf 互动">
-  <button class="primary" id="waveBtn" type="button">☾ 打个招呼</button>
+  <button class="primary" id="cuteBtn" type="button">♡ 卖个萌</button>
+  <button id="waveBtn" type="button">☾ 打招呼</button>
   <button id="patBtn" type="button">✿ 摸摸头</button>
   <button id="spinBtn" type="button">✦ 转个圈</button>
   <button id="petalBtn" type="button">❀ 撒花瓣</button>
@@ -120,25 +138,44 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const canvas=document.getElementById('scene'), renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
-renderer.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<700?1.4:2)); renderer.setSize(innerWidth,innerHeight); renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.setClearColor(0x000000,0);
+const pixelRatio=()=>Math.min(devicePixelRatio||1,innerWidth<700?2.1:2.5);
+renderer.setPixelRatio(pixelRatio()); renderer.setSize(innerWidth,innerHeight); renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.setClearColor(0x000000,0);
 const scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(31,innerWidth/innerHeight,.05,50), target=new THREE.Vector3(0,.79,0);
-const controls=new OrbitControls(camera,canvas); controls.target.copy(target); controls.enableDamping=true; controls.dampingFactor=.065; controls.enablePan=false; controls.minDistance=2.5; controls.maxDistance=6.8; controls.minPolarAngle=Math.PI*.36; controls.maxPolarAngle=Math.PI*.59; controls.autoRotate=true; controls.autoRotateSpeed=.36; controls.rotateSpeed=.65; controls.zoomSpeed=.7;
-function frameCamera(){const aspect=innerWidth/innerHeight,half=Math.tan(THREE.MathUtils.degToRad(camera.fov*.5));const fitH=1.72/(2*half),fitW=1.22/(2*half*aspect);return Math.max(fitH,fitW)*1.02;}
+const controls=new OrbitControls(camera,canvas); controls.target.copy(target); controls.enableDamping=true; controls.dampingFactor=.07; controls.enablePan=true; controls.screenSpacePanning=true; controls.panSpeed=.8; controls.minDistance=1.15; controls.maxDistance=9.5; controls.minPolarAngle=Math.PI*.04; controls.maxPolarAngle=Math.PI*.68; controls.autoRotate=true; controls.autoRotateSpeed=.30; controls.rotateSpeed=.85; controls.zoomSpeed=.9;
+function frameCamera(){const aspect=innerWidth/innerHeight,half=Math.tan(THREE.MathUtils.degToRad(camera.fov*.5));const fitH=1.72/(2*half),fitW=1.34/(2*half*aspect);return Math.max(fitH,fitW)*1.02;}
 let homeDist=frameCamera();
 function setHome(instant=false){homeDist=frameCamera();camera.position.set(.16,1.08,homeDist);controls.target.copy(target);controls.update();}
 setHome(true);
 
 // stars & ambient petals
 const stars=document.getElementById('stars'),petals=document.getElementById('petals');let seed=20261226;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
-for(let i=0;i<66;i++){const s=document.createElement('i');s.className='star';s.style.left=(rnd()*100)+'%';s.style.top=(rnd()*62)+'%';s.style.setProperty('--dur',(2.4+rnd()*4.2)+'s');s.style.setProperty('--d',(-rnd()*7)+'s');const o=.35+rnd()*.85;s.style.width=s.style.height=(2.5+rnd()*4.8)+'px';s.style.opacity=o;stars.appendChild(s);}
-for(let i=0;i<20;i++){const p=document.createElement('i');p.className='petal'+(i%3===0?' gold':'');p.style.left=(rnd()*105-5)+'%';p.style.setProperty('--dur',(11+rnd()*12)+'s');p.style.setProperty('--d',(-rnd()*22)+'s');p.style.setProperty('--drift',(35+rnd()*110)+'px');p.style.setProperty('--x0',(rnd()*50-25)+'px');const sc=.55+rnd()*.85;p.style.scale=sc;petals.appendChild(p);}
+for(let i=0;i<108;i++){const s=document.createElement('i');s.className='star';s.style.left=(rnd()*100)+'%';s.style.top=(rnd()*68)+'%';s.style.setProperty('--dur',(2.2+rnd()*4.4)+'s');s.style.setProperty('--d',(-rnd()*7)+'s');const o=.38+rnd()*.88;s.style.width=s.style.height=(2.5+rnd()*5.8)+'px';s.style.opacity=o;stars.appendChild(s);}
+for(let i=0;i<34;i++){const p=document.createElement('i');p.className='petal'+(i%3===0?' gold':'');p.style.left=(rnd()*105-5)+'%';p.style.setProperty('--dur',(10+rnd()*13)+'s');p.style.setProperty('--d',(-rnd()*23)+'s');p.style.setProperty('--drift',(35+rnd()*125)+'px');p.style.setProperty('--x0',(rnd()*55-27)+'px');const sc=.55+rnd()*1.05;p.style.scale=sc;petals.appendChild(p);}
 
-const state={time:0,waveStart:-99,nodStart:-99,patStart:-99,spinStart:-99,pointerX:0,pointerY:0,lastPointer:0,lastAction:-99};
+const state={time:0,waveStart:-99,nodStart:-99,patStart:-99,spinStart:-99,cuteStart:-99,cuteType:0,cuteCount:0,lastHeart:0,pointerX:0,pointerY:0,lastPointer:0,lastAction:-99};
 const PULSE=(t,start,dur,up,down)=>{const a=t-start;if(a<=0||a>=dur)return 0;if(a<up)return a/up<.5?2*(a/up)**2:1-2*(1-a/up)**2;if(a>dur-down){let x=(dur-a)/down;return x*x*(3-2*x)}return 1;};
 const speech=document.getElementById('speech'),speechText=document.getElementById('speechText'); let speechTimer=0;
 function say(text,dur=3000){speechText.textContent=text;speech.classList.remove('show');void speech.offsetWidth;speech.classList.add('show');clearTimeout(speechTimer);speechTimer=setTimeout(()=>speech.classList.remove('show'),dur);}
 const lines={wave:['嗨，我在星梦的另一边看见你啦。','你好呀，我是 Alf。今天也请多指教。','挥挥手——把今天的烦恼都交给星风吧。','你一来，连月亮都变得软绵绵的了。','想和我说什么？我会认真听的。','星星说，今天会有好事发生哦。','你好，远道而来的人。要不要一起做一场梦？','这一下，是只给你的秘密招呼。'],pat:['嗯…头顶被摸得暖暖的。','嘿嘿，有点像被小动物蹭了一下。','再摸一小会儿也可以哦。','这是星梦里的特别招待吗？','头发会乱掉的啦……不过很舒服。','谢谢你，今天的心情忽然变轻了。','眼睛都快眯成月牙啦。'],spin:['转一圈给你看——裙子会开花哦！','星屑跟着我转了三百六十度。','看好了，这是梦游仙境的招牌舞步。','呼——转得有点晕，但很开心。'],petal:['送你一场星梦里的花雨。','每一片花瓣都藏着一个小愿望。','旋转、落下——这是粉色的流星。','接住啦！这是来自梦境的礼物。'],idle:['今晚的月色很温柔。','我一直在这里，等你来。','你说话的时候，星星也会安静地听。','今天的风，有樱花味呢。','再待一会儿吧，梦还长着呢。'],poke:['呀，这里有点痒。','裙角被你碰到啦，嘿嘿。','我在这里呢，没有躲开哦。','你想和我玩什么？','一闪一闪的，是我心跳的声音。']};
 const cursor={wave:0,pat:0,spin:0,petal:0,idle:0,poke:0};const next=k=>lines[k][cursor[k]++%lines[k].length];
+lines.cute0=['喵——双爪举高高！你有被我萌到吗？','两只小猫爪都在为你营业哦！','举高高、晃晃爪，接住我的好心情！','喵呜～这是只给你一个人的猫猫拳。'];
+lines.cute1=['左边歪一下，右边歪一下——脑袋里装满星星啦。','我像不像一只粉色的小蝴蝶？','嘿嘿，晃来晃去，心情也跟着变甜了。','别盯着看太久，我会害羞到转圈的。'];
+lines.cute2=['蹦蹦跳跳！今天也要把快乐分你一半！','一、二、三——接住我的欢呼！','开心到跳起来啦，你要不要一起？','哒哒！每一步都踩在星星上。'];
+Object.assign(cursor,{cute0:0,cute1:0,cute2:0});
+// Separate background-music channel for this page only. It lives in this module, never in the old VRM page.
+const bgm=new Audio('../music.mp3'),musicBtn=document.getElementById('musicBtn');
+bgm.loop=true;bgm.preload='auto';bgm.volume=0;
+let musicOn=true,musicArmed=false,musicResume=false,musicFade=null;
+function paintMusic(){const playing=musicOn&&!bgm.paused;musicBtn.classList.toggle('on',playing);musicBtn.classList.toggle('off',!musicOn);musicBtn.setAttribute('aria-pressed',String(musicOn));musicBtn.setAttribute('aria-label',musicOn?'暂停背景音乐':'打开背景音乐');musicBtn.title=musicOn?(playing?'暂停背景音乐':'背景音乐：轻触任意互动即可响起'):'打开背景音乐';}
+function fadeMusic(to,dur=650){clearInterval(musicFade);const from=bgm.volume,t0=performance.now();musicFade=setInterval(()=>{const k=Math.min(1,(performance.now()-t0)/dur);bgm.volume=from+(to-from)*k;if(k>=1)clearInterval(musicFade);},35);}
+function playMusic(){if(!musicOn)return;musicArmed=true;if(!bgm.paused){paintMusic();return;}const p=bgm.play();if(p&&p.then)p.then(()=>{fadeMusic(.44);paintMusic();}).catch(()=>{paintMusic();});}
+function stopMusic(){clearInterval(musicFade);bgm.pause();paintMusic();}
+musicBtn.addEventListener('click',e=>{e.stopPropagation();if(musicOn){musicOn=false;stopMusic();}else{musicOn=true;playMusic();}});
+const wakeMusic=e=>{if(e&&e.target&&e.target.closest&&e.target.closest('#musicBtn'))return;if(musicOn&&!musicArmed)playMusic();};
+addEventListener('pointerdown',wakeMusic,{passive:true});addEventListener('keydown',wakeMusic,{passive:true});
+bgm.addEventListener('play',paintMusic);bgm.addEventListener('pause',paintMusic);bgm.addEventListener('volumechange',paintMusic);
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(!bgm.paused){musicResume=true;bgm.pause();}}else if(musicResume&&musicOn){musicResume=false;playMusic();}});
+paintMusic();
 function burst(x,y,count=16,type='petal'){const fx=document.getElementById('fx');for(let i=0;i<count;i++){const el=document.createElement('i');if(type==='heart'){el.className='heart';el.textContent=['♡','✦','✧','♡'][i%4];}else{el.className='burst';el.style.background=['linear-gradient(145deg,#fff8ff,#ffb0d4 52%,#ef78b5)','linear-gradient(145deg,#fffce8,#ffe294 52%,#efb65d)','linear-gradient(145deg,#f7fbff,#c1dcff 52%,#9bbde9)'][i%3];}el.style.left=(x+(Math.random()-.5)*34)+'px';el.style.top=(y+(Math.random()-.5)*12)+'px';const a=Math.random()*Math.PI*2,d=32+Math.random()*135;el.style.setProperty('--dx',Math.cos(a)*d+'px');el.style.setProperty('--dy',(-45+Math.sin(a)*d-25)+'px');el.style.setProperty('--rot',(Math.random()*560-240)+'deg');el.style.setProperty('--dur',(.75+Math.random()*.55)+'s');fx.appendChild(el);setTimeout(()=>el.remove(),1500);}}
 let gltfRoot=null,holder=null,bones={},rest={},ready=false,alfLit=false;
 const N={uL:'upperarm_l_0142',uR:'upperarm_r_0197',lL:'lowerarm_l_0143',lR:'lowerarm_r_0198',hL:'hand_l_0144',hR:'hand_r_0199',sp1:'spine_01_09',sp2:'spine_02_010',sp3:'spine_03_011',neck:'neck_01_012',head:'head_013',eyeL:'eyeBall_l_017',eyeR:'eyeBall_r_092'};
@@ -159,14 +196,66 @@ const baseItemStart=loadManager.itemStart.bind(loadManager),baseItemEnd=loadMana
 loadManager.itemStart=url=>{baseItemStart(url);};
 loadManager.itemEnd=url=>{const name=url.split('/').pop().split('?')[0];if(LOAD_SIZES[name]&&!streamedBytes.has(name)&&!loadedImages.has(name)){loadedImages.add(name);progressFromBytes();}baseItemEnd(url);};
 paintLoad(3);
+// ---------------------------------------------------------------------------
+// Dream companions, modelled right here and completely private to this page:
+// a cloud bunny, three living four-point star spirits and three glowing butterflies.
+// ---------------------------------------------------------------------------
+scene.add(new THREE.HemisphereLight(0xffedff,0xaed4ff,1.75));
+const dreamLight=new THREE.DirectionalLight(0xfff1dd,1.65);dreamLight.position.set(1.2,2.0,2.6);scene.add(dreamLight);
+let bunny=null,starSpirits=[],starflies=[];
+const companionMat=(color,emissive=color,ei=.28)=>new THREE.MeshStandardMaterial({color,emissive,emissiveIntensity:ei,roughness:.58,metalness:.02});
+function makeBunny(){
+  const g=new THREE.Group();g.name='NuoNuoCloudBunny';
+  const white=companionMat(0xfff5fb,0xffcfe8,.21),pink=companionMat(0xff96c5,0xff6eaa,.34),dark=companionMat(0x5c426e,0x342046,.18);
+  const sphere=new THREE.SphereGeometry(.1,24,18);
+  const add=(parent,mat,x,y,z,sx,sy,sz)=>{const m=new THREE.Mesh(sphere,mat);m.position.set(x,y,z);m.scale.set(sx,sy,sz);parent.add(m);return m;};
+  add(g,white,0,0,0,1.58,1.44,1.32);                             // marshmallow body
+  add(g,white,0,.205,.012,1.37,1.24,1.17);                      // big round head
+  add(g,pink,0,.005,.139,.38,.28,.085);                          // little belly heart
+  add(g,white,0,-.035,-.148,.56,.53,.48);                         // fluffy tail
+  add(g,white,-.077,-.136,.048,.61,.46,.79);add(g,white,.077,-.136,.048,.61,.46,.79); // feet
+  for(const s of [-1,1]){
+    add(g,pink,s*.074,.155,.112,.35,.23,.16);                    // rosy cheeks
+    add(g,dark,s*.050,.219,.122,.195,.265,.105);                  // glossy bead eyes
+    add(g,companionMat(0xffffff,0xffffff,.8),s*.050-.006,.226,.132,.067,.075,.045); // eye shine
+  }
+  add(g,pink,0,.179,.130,.145,.098,.085);                        // pink nose
+  add(g,companionMat(0x9b5686),0,.148,.132,.16,.05,.05);         // tiny mouth
+  const earL=new THREE.Group(),earR=new THREE.Group();earL.position.set(-.066,.308,.005);earR.position.set(.066,.308,.005);
+  for(const [piv,s] of [[earL,-1],[earR,1]]){add(piv,white,0,.088,0,.46,2.55,.68);add(piv,pink,0,.095,.041,.25,1.66,.26);g.add(piv);}
+  const armL=new THREE.Group(),armR=new THREE.Group();armL.position.set(-.128,.075,.035);armR.position.set(.128,.075,.035);
+  add(armL,white,-.049,-.034,.014,.51,.62,.58);add(armR,white,.049,-.034,.014,.51,.62,.58);g.add(armL,armR);
+  g.traverse(o=>{if(o.isMesh)o.frustumCulled=false;});g.scale.setScalar(.70);g.position.set(.44,.43,.13);
+  g.userData={earL,earR,armL,armR};return g;
+}
+function makeStarSpirit(color,emissive,scale){
+  const shape=new THREE.Shape();for(let i=0;i<8;i++){const r=i%2?.043:.106,a=Math.PI/2+i*Math.PI/4,x=Math.cos(a)*r,y=Math.sin(a)*r;if(i===0)shape.moveTo(x,y);else shape.lineTo(x,y);}shape.closePath();
+  const geo=new THREE.ExtrudeGeometry(shape,{depth:.052,bevelEnabled:true,bevelSize:.016,bevelThickness:.015,bevelSegments:2,curveSegments:3});geo.center();
+  const g=new THREE.Group(),mat=new THREE.MeshStandardMaterial({color,emissive,emissiveIntensity:1.05,roughness:.34,metalness:.05});g.add(new THREE.Mesh(geo,mat));
+  const eyeMat=new THREE.MeshBasicMaterial({color:0x59365f}),eyeGeo=new THREE.SphereGeometry(.012,10,8);
+  for(const s of [-1,1]){const e=new THREE.Mesh(eyeGeo,eyeMat);e.position.set(s*.021,.012,.047);e.scale.set(1.05,1.3,.55);g.add(e);const shine=new THREE.Mesh(eyeGeo,new THREE.MeshBasicMaterial({color:0xffffff}));shine.position.set(s*.021-.004,.018,.053);shine.scale.set(.3,.35,.22);g.add(shine);}
+  const mouth=new THREE.Mesh(new THREE.SphereGeometry(.008,10,8),eyeMat);mouth.position.set(0,-.012,.049);mouth.scale.set(1.55,.58,.35);g.add(mouth);g.scale.setScalar(scale);g.userData.mat=mat;return g;
+}
+function makeButterfly(color){
+  const g=new THREE.Group();g.name='StarlightButterfly';
+  const shape=new THREE.Shape();shape.moveTo(0,0);shape.bezierCurveTo(.045,.112,.168,.128,.154,.032);shape.bezierCurveTo(.145,-.027,.060,-.060,0,-.018);
+  const wingGeo=new THREE.ShapeGeometry(shape,12),mat=new THREE.MeshBasicMaterial({color,side:THREE.DoubleSide,transparent:true,opacity:.9,depthWrite:false});
+  const right=new THREE.Mesh(wingGeo,mat),left=new THREE.Mesh(wingGeo,mat);left.scale.x=-1;
+  const wr=new THREE.Group(),wl=new THREE.Group();wr.add(right);wl.add(left);g.add(wr,wl);
+  const body=new THREE.Mesh(new THREE.SphereGeometry(.02,10,8),new THREE.MeshBasicMaterial({color:0x715684}));body.scale.set(.48,2.25,.48);g.add(body);
+  g.scale.setScalar(.67);g.userData={wr,wl};return g;
+}
+for(const [color,emissive,x,y,z,amp,ph,sp,size] of [[0xffaad6,0xff69b3,.34,1.17,-.10,.07,.2,.56,.78],[0xffe191,0xffb348,-.36,1.10,-.12,.065,2.2,.48,.64],[0xa9e8ff,0x62cfff,-.31,.81,-.08,.06,4.1,.53,.56]]){const s=makeStarSpirit(color,emissive,size);scene.add(s);starSpirits.push({g:s,x,y,z,amp,ph,sp,size});}
+for(const [color,x,y,z,ph,sp] of [[0xff79bd,-.36,.96,.12,.2,.47],[0xffc45d,.37,1.24,.08,2.3,.39],[0x84dcff,-.31,.51,.16,4.2,.42]]){const f=makeButterfly(color);scene.add(f);starflies.push({g:f,x,y,z,ph,sp});}
 const gltfLoader=new GLTFLoader(loadManager);
 new Promise((resolve,reject)=>gltfLoader.load('./model/scene.gltf',resolve,undefined,reject)).then(g=>{
   const hide=/^Object_(470|536|537|538|539|540|541|566|567|568|590)$/;
-  g.scene.traverse(o=>{if(o.isSkinnedMesh){if(hide.test(o.name))o.visible=false;o.frustumCulled=false;}});
-  holder=new THREE.Group();holder.add(g.scene);scene.add(holder);gltfRoot=g.scene;
+  const maxAniso=renderer.capabilities.getMaxAnisotropy();
+  g.scene.traverse(o=>{if(o.isSkinnedMesh){if(hide.test(o.name))o.visible=false;o.frustumCulled=false;const mats=Array.isArray(o.material)?o.material:[o.material];for(const m of mats){if(!m)continue;m.precision='highp';for(const k of ['map','emissiveMap','alphaMap']){if(m[k]){m[k].anisotropy=maxAniso;m[k].needsUpdate=true;}}}}});
+  holder=new THREE.Group();holder.add(g.scene);scene.add(holder);gltfRoot=g.scene;bunny=makeBunny();holder.add(bunny);
   for(const [k,name] of Object.entries(N)){const b=g.scene.getObjectByName(name);if(b){bones[k]=b;rest[k]=b.quaternion.clone();}}
   g.scene.updateMatrixWorld(true);
-  ready=true;window.__alfDream={bones,rest,state,nx:N,root:g.scene,holder,action:(k)=>action(k)};window.__alfLoad={get pct(){return shownPct},get bytes(){return loadedBytesTotal()},total:LOAD_TOTAL};
+  ready=true;window.__alfDream={bones,rest,state,nx:N,root:g.scene,holder,action:(k)=>action(k),renderer,camera,controls,scene,music:()=>({paused:bgm.paused,armed:musicArmed,on:musicOn,volume:bgm.volume,time:bgm.currentTime})};window.__alfLoad={get pct(){return shownPct},get bytes(){return loadedBytesTotal()},total:LOAD_TOTAL};
   paintLoad(100);loadMsgEl.textContent='星光已到，正在睁开眼睛…';setTimeout(()=>{loadingEl.classList.add('done');document.getElementById('hint').classList.add('quiet');},420);
   setTimeout(()=>{if(state.lastAction<0){state.waveStart=elapsed+.45;state.lastAction=elapsed;say(next('wave'),3100);}},200);
 }).catch(e=>{loadMsgEl.textContent='星光走丢了，请刷新再试一次';loadBarEl.style.background='#ffd0da';console.error(e)});
@@ -180,35 +269,48 @@ function action(kind){if(!ready)return;state.lastAction=elapsed;const now=elapse
  else if(kind==='pat'){state.patStart=now;state.nodStart=-99;say(next('pat'));burst(innerWidth*.51,innerHeight*.29,11,'heart');}
  else if(kind==='spin'){state.spinStart=now;state.spinning=true;controls.autoRotate=false;say(next('spin'));burst(innerWidth*.5,innerHeight*.48,22);}
  else if(kind==='petal'){say(next('petal'));burst(innerWidth*.5,innerHeight*.4,26);}
+ else if(kind==='cute'){state.cuteType=state.cuteCount++%3;state.cuteStart=now;state.lastHeart=now;state.waveStart=state.patStart=state.spinStart=-99;state.spinning=false;say(next('cute'+state.cuteType),3800);burst(innerWidth*.5,innerHeight*.29,18,'heart');burst(innerWidth*.5,innerHeight*.38,24);}
  else if(kind==='poke'){state.nodStart=now+.1;say(next('poke'),2300);burst(innerWidth*.5,innerHeight*.55,8,'heart');}
 }
-document.getElementById('waveBtn').addEventListener('click',()=>action('wave'));document.getElementById('patBtn').addEventListener('click',()=>action('pat'));document.getElementById('spinBtn').addEventListener('click',()=>action('spin'));document.getElementById('petalBtn').addEventListener('click',()=>action('petal'));
+document.getElementById('cuteBtn').addEventListener('click',()=>action('cute'));document.getElementById('waveBtn').addEventListener('click',()=>action('wave'));document.getElementById('patBtn').addEventListener('click',()=>action('pat'));document.getElementById('spinBtn').addEventListener('click',()=>action('spin'));document.getElementById('petalBtn').addEventListener('click',()=>action('petal'));
 addEventListener('pointermove',e=>{state.pointerX=(e.clientX/innerWidth)*2-1;state.pointerY=1-e.clientY/innerHeight*2;state.lastPointer=elapsed;});
 let down=null;canvas.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,t:performance.now()}});canvas.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down.x,e.clientY-down.y)>7||performance.now()-down.t>500) {down=null;return;}down=null;action(e.clientY<innerHeight*.43?'pat':'poke');});
-function onResize(){renderer.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<700?1.4:2));renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();const d=frameCamera();const dir=camera.position.clone().sub(controls.target).normalize();if(Math.abs(camera.position.distanceTo(controls.target)-homeDist)<.45)camera.position.copy(controls.target).addScaledVector(dir,d);homeDist=d;}
+function onResize(){renderer.setPixelRatio(pixelRatio());renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();const d=frameCamera();const dir=camera.position.clone().sub(controls.target).normalize();if(Math.abs(camera.position.distanceTo(controls.target)-homeDist)<.45)camera.position.copy(controls.target).addScaledVector(dir,d);homeDist=d;}
 addEventListener('resize',onResize);
 let nextIdle=4.8;
+const cuteGlowEl=document.getElementById('cuteGlow'),projectV=new THREE.Vector3(),TAU=Math.PI*2;
 function frame(){
  requestAnimationFrame(frame);const dt=Math.min(clock.getDelta(),.05);elapsed+=dt;state.time=elapsed;if(ready){
    if(!gltfRoot)return;
    // pointer gaze and independent idle curiosity
    const fresh=elapsed-state.lastPointer<2.5;const px=fresh?state.pointerX:.25*Math.sin(elapsed*.43)+.12*Math.sin(elapsed*.93+.6);const py=fresh?state.pointerY:.12*Math.sin(elapsed*.55+.3);
    const waveW=PULSE(elapsed,state.waveStart,3.9,.48,.75);const patW=PULSE(elapsed,state.patStart,3.1,.5,.85);const nodW=PULSE(elapsed,state.nodStart,2.1,.2,.6);
+   const cuteW=PULSE(elapsed,state.cuteStart,4.8,.42,.72),cuteLocal=elapsed-state.cuteStart,cuteType=state.cuteType;
    const su=clamp((elapsed-state.spinStart)/2.9,0,1);const spinW=su>0&&su<1?Math.sin(Math.PI*su):0;if(su>=1&&state.spinning){state.spinning=false;controls.autoRotate=true;}const spinAngle=su>0?su*su*(3-2*su)*Math.PI*2:0;
    const phase=elapsed;
    // reset animated bones to rest every frame
    for(const k in bones)bones[k].quaternion.copy(rest[k]);gltfRoot.updateMatrixWorld(true);
    holder.rotation.y=spinAngle+.025*Math.sin(elapsed*.33);
-   const bob=.007*Math.sin(elapsed*1.65)+.004*Math.sin(elapsed*.72);
-   holder.position.y=bob;
+   let bob=.007*Math.sin(elapsed*1.65)+.004*Math.sin(elapsed*.72),bodyTiltZ=0,bodyPitch=0,bodyScaleY=1;
+   // 卖萌三连：每一招都很大、很明显，并且轮到不同的小伙伴一起起哄。
+   const cat=cuteW*(cuteType===0?1:0),flap=cuteW*(cuteType===1?1:0),jump=cuteW*(cuteType===2?1:0);
+   const catBeat=Math.sin(cuteLocal*TAU*1.8),catAlt=Math.sin(cuteLocal*TAU*1.8+.95);
+   const swayBeat=Math.sin(cuteLocal*TAU*.82),flapBeat=Math.sin(cuteLocal*TAU*1.72);
+   const air=Math.abs(Math.sin(cuteLocal*TAU*1.05));
+   bob+=cat*.048*Math.abs(Math.sin(cuteLocal*TAU*.9))+flap*.022*Math.abs(flapBeat)+jump*.115*air;
+   bodyTiltZ+=flap*.06*swayBeat+jump*.035*Math.sin(cuteLocal*TAU*.62);
+   bodyPitch+=jump*.035*air;
+   bodyScaleY-=jump*.038*(1-air)+cat*.015*(1-Math.abs(catBeat));
    // body breathing / stretch
    useBone('sp1',X,.008*Math.sin(elapsed*1.45));useBone('sp2',X,.011*Math.sin(elapsed*1.62));
-   useBone('sp3',Z,.014*Math.sin(elapsed*.57)+.035*Math.sin(phase*.66)*patW);
+   useBone('sp3',Z,.014*Math.sin(elapsed*.57)+.035*Math.sin(phase*.66)*patW+cat*.07*Math.sin(cuteLocal*TAU*.9)-flap*.15*swayBeat+jump*.075*Math.sin(cuteLocal*TAU*.62));
    useBone('neck',Y,(.05*px+.025*Math.sin(elapsed*.47))*(1-spinW));useBone('neck',X,-.025*py);
-   let headY=.14*px+.055*Math.sin(elapsed*.36+.8)+.035*Math.sin(elapsed*.79)*patW;
+   let headY=.14*px+.055*Math.sin(elapsed*.36+.8)+.035*Math.sin(elapsed*.79)*patW+cat*.075*Math.sin(cuteLocal*TAU*.9)+jump*.075*Math.sin(cuteLocal*TAU*.62);
    let headX=-.05*py+.022*Math.sin(elapsed*.9);
    headX+=nodW*.14*Math.sin((elapsed-state.nodStart)*Math.PI*2*1.55);
+   headX-=cat*.055+jump*.075*air;
    let headZ=.065*Math.sin(elapsed*.51+.2)+.115*patW*Math.sin(Math.min(1,Math.max(0,(elapsed-state.patStart)/.55))*Math.PI/2);
+   headZ+=cat*(.15*Math.sin(cuteLocal*TAU*.9)+.055*catBeat)-flap*.305*swayBeat+jump*.075*Math.sin(cuteLocal*TAU*.62)+cat*.035*catBeat;
    useBone('head',Y,headY);useBone('head',X,headX);useBone('head',Z,headZ);
    gltfRoot.updateMatrixWorld(true);
    // eyes follow pointer / curiosity (subtle)
@@ -217,21 +319,59 @@ function frame(){
    const breath=.022*Math.sin(elapsed*1.62);
    let lZ=-.34+breath+spinW*.50+.035*patW+.02*Math.sin(elapsed*.61);
    let rZ=(1-waveW)*(-.34+breath+spinW*.50+.035*patW+.02*Math.sin(elapsed*.64+.5))+waveW*.72;
+   let lForeZ=-.025*Math.sin(elapsed*.7)+spinW*.10;
+   let rForeZ=.06*Math.sin(elapsed*.78)+spinW*.08+waveW*(1.22+.16*Math.sin((elapsed-state.waveStart)*TAU*1.55));
+   let lHandZ=.04*Math.sin(elapsed*.85+.6)-spinW*.1;
+   let rHandZ=waveW*.22*Math.sin((elapsed-state.waveStart)*TAU*1.55-.4)+.045*Math.sin(elapsed*1.1)+spinW*.12;
+   if(cat>0){lZ=mix(lZ,1.16+.105*catBeat,cat);rZ=mix(rZ,1.12+.105*catAlt,cat);lForeZ=mix(lForeZ,-1.03+.42*catBeat,cat);rForeZ=mix(rForeZ,1.03+.42*catAlt,cat);lHandZ+=cat*(-.28+.32*catBeat);rHandZ+=cat*(.28+.32*catAlt);}
+   if(flap>0){lZ=mix(lZ,.34+.19*flapBeat,flap);rZ=mix(rZ,.34-.19*flapBeat,flap);lForeZ=mix(lForeZ,-.92+.34*flapBeat,flap);rForeZ=mix(rForeZ,.92+.34*flapBeat,flap);lHandZ+=flap*(-.18+.30*flapBeat);rHandZ+=flap*(.18+.30*flapBeat);}
+   if(jump>0){lZ=mix(lZ,1.30+.14*air,jump);rZ=mix(rZ,1.24+.14*air,jump);lForeZ=mix(lForeZ,-.38+.27*Math.sin(cuteLocal*TAU*1.05+.4),jump);rForeZ=mix(rForeZ,.38+.27*Math.sin(cuteLocal*TAU*1.05+.4),jump);lHandZ+=jump*(-.15+.22*air);rHandZ+=jump*(.15+.22*air);}
    useBone('uL',Z,lZ);useBone('uR',Z,rZ);
    useBone('lL',X,.025*Math.sin(elapsed*.71));useBone('lR',X,.025*Math.sin(elapsed*.69+.5));
-   useBone('lR',Z,(.06*Math.sin(elapsed*.78)+waveW*(1.22+.16*Math.sin((elapsed-state.waveStart)*Math.PI*2*1.55)))+spinW*.08);
-   useBone('lL',Z,-.03*Math.sin(elapsed*.7)+spinW*.10);
+   useBone('lR',Z,rForeZ);
+   useBone('lL',Z,lForeZ);
    gltfRoot.updateMatrixWorld(true);
-   useBone('hR',Z,waveW*.22*Math.sin((elapsed-state.waveStart)*Math.PI*2*1.55-.4)+.045*Math.sin(elapsed*1.1)+spinW*.12);
-   useBone('hL',Z,.04*Math.sin(elapsed*.85+.6)-spinW*.1);
+   useBone('hR',Z,rHandZ);
+   useBone('hL',Z,lHandZ);
    useBone('hR',X,.035*Math.sin(elapsed*.73));useBone('hL',X,.035*Math.sin(elapsed*.77+.8));
+   holder.position.y=bob;holder.rotation.z=bodyTiltZ;holder.rotation.x=bodyPitch;holder.scale.set(1+(1-bodyScaleY)*.55,bodyScaleY,1+(1-bodyScaleY)*.55);
+   // glowing aura, cinematic colour boost and a shower of hearts while she is showing off.
+   cuteGlowEl.style.opacity=String(Math.min(1,cuteW*.93));canvas.classList.toggle('cute',cuteW>.04);
+   if(cuteW>.32&&elapsed-state.lastHeart>.16){state.lastHeart=elapsed;projectV.setFromMatrixPosition(bones.head.matrixWorld).project(camera);const hx=(projectV.x*.5+.5)*innerWidth+(Math.random()-.5)*innerWidth*.38;const hy=(-projectV.y*.5+.5)*innerHeight-18-Math.random()*42;burst(hx,hy,1,'heart');}
+   // Living models: NuoNuo the cloud bunny cheers beside her, star spirits circle and butterflies dance.
+   if(bunny){
+     const u=bunny.userData;
+     bunny.position.y=.43+.026*Math.sin(elapsed*1.9)+.015*Math.sin(elapsed*.83)+cat*.10*Math.abs(catBeat)+flap*.04*Math.abs(flapBeat)+jump*.068*air;
+     bunny.position.x=.44+.015*Math.sin(elapsed*.75)+cat*.018*catBeat;
+     bunny.rotation.z=.065*Math.sin(elapsed*.95)+flap*.21*swayBeat+cat*.095*catBeat+jump*.055*Math.sin(cuteLocal*TAU*.62);
+     bunny.rotation.x=.035*Math.sin(elapsed*.77)+jump*.09*air;
+     bunny.scale.setScalar(.70*(1+cat*(.07+.04*Math.abs(catBeat))+flap*.055*Math.abs(flapBeat)+jump*.055*air));
+     u.earL.rotation.z=.11+.12*Math.sin(elapsed*1.85)+cat*(.16+.24*Math.abs(catBeat))+flap*.31*Math.abs(swayBeat)+jump*.22*air;
+     u.earR.rotation.z=-.11-.12*Math.sin(elapsed*1.85+.5)-cat*(.16+.24*Math.abs(catAlt))-flap*.31*Math.abs(swayBeat)-jump*.22*air;
+     u.armL.rotation.z=-.12-.10*Math.sin(elapsed*1.45)-cat*(1.22+.38*catBeat)-flap*(.62+.42*flapBeat)-jump*(.86+.22*Math.sin(cuteLocal*TAU*1.05));
+     u.armR.rotation.z=.12+.10*Math.sin(elapsed*1.45+.7)+cat*(1.10+.38*catAlt)+flap*(.62+.42*flapBeat)+jump*(.86+.22*Math.sin(cuteLocal*TAU*1.05+.5));
+   }
+   starSpirits.forEach((s,i)=>{
+     const a=elapsed*s.sp+s.ph;
+     s.g.position.set(s.x+Math.sin(a)*s.amp,s.y+.068*Math.sin(elapsed*1.15+s.ph)+cat*.10*Math.abs(Math.sin(elapsed*TAU*1.8+s.ph))+flap*.045*Math.max(0,flapBeat)+jump*.105*air,s.z+.053*Math.sin(a*.76+s.ph));
+     s.g.lookAt(camera.position);s.g.rotateZ(elapsed*(.42+i*.13)+cat*.62*Math.sin(elapsed*TAU*1.8+s.ph)+spinAngle*(i===0?1:-.75));
+     s.g.scale.setScalar(s.size*(1+cat*(.21+.14*catBeat)+flap*.17*flapBeat+jump*.18*air));
+   });
+   starflies.forEach((f,i)=>{
+     const a=elapsed*f.sp+f.ph,g=f.g,wing=Math.sin(elapsed*(cat>.05?15.5:10.5)+f.ph)*(.9+cat*.16+.16*flap);
+     g.position.set(f.x+Math.sin(a*1.23)*.065,f.y+Math.sin(elapsed*.83+f.ph)*.09+cat*.075*Math.abs(catBeat)+flap*.055*Math.abs(flapBeat)+jump*.12*air,f.z+Math.cos(a*.91)*.15);
+     g.rotation.y=Math.sin(a*.8)*.46;g.rotation.z=Math.cos(a*.73)*.31;
+     g.userData.wr.rotation.y=-.16-.58*wing;g.userData.wl.rotation.y=.16+.58*wing;
+     g.scale.setScalar(.67*(1+cat*(.21+.13*Math.sin(elapsed*TAU*1.8+f.ph))+flap*.19*Math.abs(swayBeat)+jump*.17*air));
+   });
    // occasional talking to herself
-   if(elapsed>nextIdle&&!state.spinning&&waveW<.01){if(elapsed-state.lastAction>7&&!speech.classList.contains('show'))say(next('idle'),2800);state.lastAction=elapsed+3;nextIdle=elapsed+7.5+Math.random()*5;}
+   if(elapsed>nextIdle&&!state.spinning&&waveW<.01&&cuteW<.01){if(elapsed-state.lastAction>7&&!speech.classList.contains('show'))say(next('idle'),2800);state.lastAction=elapsed+3;nextIdle=elapsed+7.5+Math.random()*5;}
    controls.update();renderer.render(scene,camera);
  }
 }
 frame();
 function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+function mix(a,b,t){return a+(b-a)*t}
 </script>
 </body>
 </html>
