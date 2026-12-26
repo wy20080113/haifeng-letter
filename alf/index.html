@@ -33,12 +33,10 @@
   @keyframes drift{to{translate:4vw -3vh;scale:1.12}}
   .clouds{position:absolute;left:-8%;right:-8%;bottom:-8%;height:34%;z-index:2;pointer-events:none;filter:blur(12px);opacity:.76;
     background:radial-gradient(30% 50% at 18% 71%,#fff5fb 0%,rgba(255,245,251,0) 100%),radial-gradient(36% 56% at 48% 75%,#ffedf9 0%,rgba(255,237,249,0) 100%),radial-gradient(34% 58% at 79% 70%,#f4f0ff 0%,rgba(244,240,255,0) 100%)}
-  #scene{position:fixed;inset:0;width:100%;height:100%;z-index:3;display:block;outline:none;touch-action:none;cursor:grab;filter:saturate(1.12) contrast(1.045) brightness(1.03);transition:filter .28s ease}
+  #scene{position:fixed;inset:0;width:100%;height:100%;z-index:3;display:block;outline:none;touch-action:none;cursor:grab}
   #scene:active{cursor:grabbing}
-  #scene.cute{filter:saturate(1.23) contrast(1.06) brightness(1.075)}
-  .orbit{position:fixed;z-index:2;pointer-events:none;left:50%;top:46%;width:min(94vw,600px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;mix-blend-mode:screen;opacity:.56;filter:drop-shadow(0 0 9px rgba(255,230,248,.74));animation:orbit 36s linear infinite;background:conic-gradient(from 0deg,rgba(255,231,181,.08),rgba(255,197,233,.8) 12%,transparent 28%,rgba(191,224,255,.78) 48%,transparent 64%,rgba(255,230,172,.75) 84%,rgba(255,231,181,.08));-webkit-mask:radial-gradient(circle,transparent 0 57%,#000 57.3% 57.8%,transparent 58.1% 65%,#000 65.3% 65.8%,transparent 66.1%);mask:radial-gradient(circle,transparent 0 57%,#000 57.3% 57.8%,transparent 58.1% 65%,#000 65.3% 65.8%,transparent 66.1%)}
-  @keyframes orbit{to{rotate:360deg}}
-  #cuteGlow{position:fixed;z-index:2;pointer-events:none;left:50%;top:46%;width:min(108vw,740px);aspect-ratio:.82;translate:-50% -50%;border-radius:50%;opacity:0;filter:blur(24px);background:radial-gradient(ellipse,rgba(255,225,151,.82) 0%,rgba(255,169,222,.60) 34%,rgba(209,173,255,.25) 58%,transparent 76%);transition:opacity .22s ease;mix-blend-mode:screen}
+  .orbit{position:fixed;z-index:2;pointer-events:none;left:50%;top:46%;width:min(94vw,600px);aspect-ratio:1;translate:-50% -50%;border-radius:50%;opacity:.66;border:1px solid rgba(255,236,249,.46);box-shadow:0 0 24px rgba(255,222,246,.32),inset 0 0 34px rgba(210,221,255,.20);background:radial-gradient(circle,transparent 0 55%,rgba(255,238,255,.07) 64%,transparent 68%)}
+  #cuteGlow{position:fixed;z-index:2;pointer-events:none;left:50%;top:46%;width:min(108vw,740px);aspect-ratio:.82;translate:-50% -50%;border-radius:50%;opacity:0;background:radial-gradient(ellipse,rgba(255,228,160,.66) 0%,rgba(255,175,224,.43) 34%,rgba(209,173,255,.18) 58%,transparent 76%);transition:opacity .22s ease}
   .vignette{position:fixed;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 45%,rgba(48,52,108,.21) 100%)}
   .top{position:fixed;z-index:8;top:calc(14px + env(safe-area-inset-top));left:clamp(16px,3.4vw,50px);right:clamp(16px,3.4vw,50px);display:flex;align-items:center;justify-content:space-between;pointer-events:none}
   .brand{display:flex;align-items:center;gap:9px;color:#26436b;text-decoration:none;pointer-events:auto;text-shadow:0 1px 10px rgba(255,249,224,.8)}
@@ -101,7 +99,7 @@
     .credit{bottom:calc(3px + env(safe-area-inset-bottom));font-size:7px;max-width:96vw;white-space:normal}
   }
   @media (max-width:360px){.dock button{padding:0 6px;font-size:9.8px}.intro h1{font-size:24px}.brand small{display:none}}
-  @media (prefers-reduced-motion:reduce){.petal,.star,.nebula,.moon,.halo,.halo:before,.halo:after,#sky:before,.orbit,.musicbtn.on .bars i{animation:none!important}}
+  @media (prefers-reduced-motion:reduce){.petal,.star,.nebula,.moon,.halo,.halo:before,.halo:after,#sky:before,.musicbtn.on .bars i{animation:none!important}}
 </style>
 <script type="importmap">{"imports":{"three":"../js/three.module.min.js","three/addons/":"../js/addons/"}}</script>
 </head>
@@ -138,7 +136,7 @@ import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 
 const canvas=document.getElementById('scene'), renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
-const pixelRatio=()=>Math.min(devicePixelRatio||1,innerWidth<700?2.1:2.5);
+const pixelRatio=()=>Math.min(devicePixelRatio||1,innerWidth<700?1.4:2);
 renderer.setPixelRatio(pixelRatio()); renderer.setSize(innerWidth,innerHeight); renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.setClearColor(0x000000,0);
 const scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(31,innerWidth/innerHeight,.05,50), target=new THREE.Vector3(0,.79,0);
 const controls=new OrbitControls(camera,canvas); controls.target.copy(target); controls.enableDamping=true; controls.dampingFactor=.07; controls.enablePan=true; controls.screenSpacePanning=true; controls.panSpeed=.8; controls.minDistance=1.15; controls.maxDistance=9.5; controls.minPolarAngle=Math.PI*.04; controls.maxPolarAngle=Math.PI*.68; controls.autoRotate=true; controls.autoRotateSpeed=.30; controls.rotateSpeed=.85; controls.zoomSpeed=.9;
@@ -149,8 +147,8 @@ setHome(true);
 
 // stars & ambient petals
 const stars=document.getElementById('stars'),petals=document.getElementById('petals');let seed=20261226;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
-for(let i=0;i<108;i++){const s=document.createElement('i');s.className='star';s.style.left=(rnd()*100)+'%';s.style.top=(rnd()*68)+'%';s.style.setProperty('--dur',(2.2+rnd()*4.4)+'s');s.style.setProperty('--d',(-rnd()*7)+'s');const o=.38+rnd()*.88;s.style.width=s.style.height=(2.5+rnd()*5.8)+'px';s.style.opacity=o;stars.appendChild(s);}
-for(let i=0;i<34;i++){const p=document.createElement('i');p.className='petal'+(i%3===0?' gold':'');p.style.left=(rnd()*105-5)+'%';p.style.setProperty('--dur',(10+rnd()*13)+'s');p.style.setProperty('--d',(-rnd()*23)+'s');p.style.setProperty('--drift',(35+rnd()*125)+'px');p.style.setProperty('--x0',(rnd()*55-27)+'px');const sc=.55+rnd()*1.05;p.style.scale=sc;petals.appendChild(p);}
+for(let i=0;i<72;i++){const s=document.createElement('i');s.className='star';s.style.left=(rnd()*100)+'%';s.style.top=(rnd()*68)+'%';s.style.setProperty('--dur',(2.2+rnd()*4.4)+'s');s.style.setProperty('--d',(-rnd()*7)+'s');const o=.38+rnd()*.88;s.style.width=s.style.height=(2.5+rnd()*5.4)+'px';s.style.opacity=o;stars.appendChild(s);}
+for(let i=0;i<22;i++){const p=document.createElement('i');p.className='petal'+(i%3===0?' gold':'');p.style.left=(rnd()*105-5)+'%';p.style.setProperty('--dur',(10+rnd()*13)+'s');p.style.setProperty('--d',(-rnd()*23)+'s');p.style.setProperty('--drift',(35+rnd()*120)+'px');p.style.setProperty('--x0',(rnd()*55-27)+'px');const sc=.55+rnd()*1.0;p.style.scale=sc;petals.appendChild(p);}
 
 const state={time:0,waveStart:-99,nodStart:-99,patStart:-99,spinStart:-99,cuteStart:-99,cuteType:0,cuteCount:0,lastHeart:0,pointerX:0,pointerY:0,lastPointer:0,lastAction:-99};
 const PULSE=(t,start,dur,up,down)=>{const a=t-start;if(a<=0||a>=dur)return 0;if(a<up)return a/up<.5?2*(a/up)**2:1-2*(1-a/up)**2;if(a>dur-down){let x=(dur-a)/down;return x*x*(3-2*x)}return 1;};
@@ -200,10 +198,9 @@ paintLoad(3);
 // Dream companions, modelled right here and completely private to this page:
 // a cloud bunny, three living four-point star spirits and three glowing butterflies.
 // ---------------------------------------------------------------------------
-scene.add(new THREE.HemisphereLight(0xffedff,0xaed4ff,1.75));
-const dreamLight=new THREE.DirectionalLight(0xfff1dd,1.65);dreamLight.position.set(1.2,2.0,2.6);scene.add(dreamLight);
 let bunny=null,starSpirits=[],starflies=[];
-const companionMat=(color,emissive=color,ei=.28)=>new THREE.MeshStandardMaterial({color,emissive,emissiveIntensity:ei,roughness:.58,metalness:.02});
+// Use unlit pastel materials: no extra scene lights, so Alf's painted textures stay untouched on mobile GPUs.
+const companionMat=(color)=>new THREE.MeshBasicMaterial({color});
 function makeBunny(){
   const g=new THREE.Group();g.name='NuoNuoCloudBunny';
   const white=companionMat(0xfff5fb,0xffcfe8,.21),pink=companionMat(0xff96c5,0xff6eaa,.34),dark=companionMat(0x5c426e,0x342046,.18);
@@ -225,13 +222,13 @@ function makeBunny(){
   for(const [piv,s] of [[earL,-1],[earR,1]]){add(piv,white,0,.088,0,.46,2.55,.68);add(piv,pink,0,.095,.041,.25,1.66,.26);g.add(piv);}
   const armL=new THREE.Group(),armR=new THREE.Group();armL.position.set(-.128,.075,.035);armR.position.set(.128,.075,.035);
   add(armL,white,-.049,-.034,.014,.51,.62,.58);add(armR,white,.049,-.034,.014,.51,.62,.58);g.add(armL,armR);
-  g.traverse(o=>{if(o.isMesh)o.frustumCulled=false;});g.scale.setScalar(.70);g.position.set(.44,.43,.13);
+  g.traverse(o=>{if(o.isMesh)o.frustumCulled=false;});g.scale.setScalar(.70);g.position.set(.44,.31,.13);
   g.userData={earL,earR,armL,armR};return g;
 }
 function makeStarSpirit(color,emissive,scale){
   const shape=new THREE.Shape();for(let i=0;i<8;i++){const r=i%2?.043:.106,a=Math.PI/2+i*Math.PI/4,x=Math.cos(a)*r,y=Math.sin(a)*r;if(i===0)shape.moveTo(x,y);else shape.lineTo(x,y);}shape.closePath();
   const geo=new THREE.ExtrudeGeometry(shape,{depth:.052,bevelEnabled:true,bevelSize:.016,bevelThickness:.015,bevelSegments:2,curveSegments:3});geo.center();
-  const g=new THREE.Group(),mat=new THREE.MeshStandardMaterial({color,emissive,emissiveIntensity:1.05,roughness:.34,metalness:.05});g.add(new THREE.Mesh(geo,mat));
+  const g=new THREE.Group(),mat=new THREE.MeshBasicMaterial({color});g.add(new THREE.Mesh(geo,mat));
   const eyeMat=new THREE.MeshBasicMaterial({color:0x59365f}),eyeGeo=new THREE.SphereGeometry(.012,10,8);
   for(const s of [-1,1]){const e=new THREE.Mesh(eyeGeo,eyeMat);e.position.set(s*.021,.012,.047);e.scale.set(1.05,1.3,.55);g.add(e);const shine=new THREE.Mesh(eyeGeo,new THREE.MeshBasicMaterial({color:0xffffff}));shine.position.set(s*.021-.004,.018,.053);shine.scale.set(.3,.35,.22);g.add(shine);}
   const mouth=new THREE.Mesh(new THREE.SphereGeometry(.008,10,8),eyeMat);mouth.position.set(0,-.012,.049);mouth.scale.set(1.55,.58,.35);g.add(mouth);g.scale.setScalar(scale);g.userData.mat=mat;return g;
@@ -250,8 +247,7 @@ for(const [color,x,y,z,ph,sp] of [[0xff79bd,-.36,.96,.12,.2,.47],[0xffc45d,.37,1
 const gltfLoader=new GLTFLoader(loadManager);
 new Promise((resolve,reject)=>gltfLoader.load('./model/scene.gltf',resolve,undefined,reject)).then(g=>{
   const hide=/^Object_(470|536|537|538|539|540|541|566|567|568|590)$/;
-  const maxAniso=renderer.capabilities.getMaxAnisotropy();
-  g.scene.traverse(o=>{if(o.isSkinnedMesh){if(hide.test(o.name))o.visible=false;o.frustumCulled=false;const mats=Array.isArray(o.material)?o.material:[o.material];for(const m of mats){if(!m)continue;m.precision='highp';for(const k of ['map','emissiveMap','alphaMap']){if(m[k]){m[k].anisotropy=maxAniso;m[k].needsUpdate=true;}}}}});
+  g.scene.traverse(o=>{if(o.isSkinnedMesh){if(hide.test(o.name))o.visible=false;o.frustumCulled=false;}});
   holder=new THREE.Group();holder.add(g.scene);scene.add(holder);gltfRoot=g.scene;bunny=makeBunny();holder.add(bunny);
   for(const [k,name] of Object.entries(N)){const b=g.scene.getObjectByName(name);if(b){bones[k]=b;rest[k]=b.quaternion.clone();}}
   g.scene.updateMatrixWorld(true);
@@ -317,8 +313,8 @@ function frame(){
    useBone('eyeL',Y,px*.11);useBone('eyeR',Y,px*.11);useBone('eyeL',X,-py*.06);useBone('eyeR',X,-py*.06);
    // arms: lowered natural pose; right arm (screen right) raises for greeting
    const breath=.022*Math.sin(elapsed*1.62);
-   let lZ=-.34+breath+spinW*.50+.035*patW+.02*Math.sin(elapsed*.61);
-   let rZ=(1-waveW)*(-.34+breath+spinW*.50+.035*patW+.02*Math.sin(elapsed*.64+.5))+waveW*.72;
+   let lZ=-.08+breath+spinW*.50+.035*patW+.02*Math.sin(elapsed*.61);
+   let rZ=(1-waveW)*(-.08+breath+spinW*.50+.035*patW+.02*Math.sin(elapsed*.64+.5))+waveW*.72;
    let lForeZ=-.025*Math.sin(elapsed*.7)+spinW*.10;
    let rForeZ=.06*Math.sin(elapsed*.78)+spinW*.08+waveW*(1.22+.16*Math.sin((elapsed-state.waveStart)*TAU*1.55));
    let lHandZ=.04*Math.sin(elapsed*.85+.6)-spinW*.1;
@@ -336,12 +332,12 @@ function frame(){
    useBone('hR',X,.035*Math.sin(elapsed*.73));useBone('hL',X,.035*Math.sin(elapsed*.77+.8));
    holder.position.y=bob;holder.rotation.z=bodyTiltZ;holder.rotation.x=bodyPitch;holder.scale.set(1+(1-bodyScaleY)*.55,bodyScaleY,1+(1-bodyScaleY)*.55);
    // glowing aura, cinematic colour boost and a shower of hearts while she is showing off.
-   cuteGlowEl.style.opacity=String(Math.min(1,cuteW*.93));canvas.classList.toggle('cute',cuteW>.04);
+   cuteGlowEl.style.opacity=String(Math.min(1,cuteW*.93));
    if(cuteW>.32&&elapsed-state.lastHeart>.16){state.lastHeart=elapsed;projectV.setFromMatrixPosition(bones.head.matrixWorld).project(camera);const hx=(projectV.x*.5+.5)*innerWidth+(Math.random()-.5)*innerWidth*.38;const hy=(-projectV.y*.5+.5)*innerHeight-18-Math.random()*42;burst(hx,hy,1,'heart');}
    // Living models: NuoNuo the cloud bunny cheers beside her, star spirits circle and butterflies dance.
    if(bunny){
      const u=bunny.userData;
-     bunny.position.y=.43+.026*Math.sin(elapsed*1.9)+.015*Math.sin(elapsed*.83)+cat*.10*Math.abs(catBeat)+flap*.04*Math.abs(flapBeat)+jump*.068*air;
+     bunny.position.y=.31+.026*Math.sin(elapsed*1.9)+.015*Math.sin(elapsed*.83)+cat*.10*Math.abs(catBeat)+flap*.04*Math.abs(flapBeat)+jump*.068*air;
      bunny.position.x=.44+.015*Math.sin(elapsed*.75)+cat*.018*catBeat;
      bunny.rotation.z=.065*Math.sin(elapsed*.95)+flap*.21*swayBeat+cat*.095*catBeat+jump*.055*Math.sin(cuteLocal*TAU*.62);
      bunny.rotation.x=.035*Math.sin(elapsed*.77)+jump*.09*air;
