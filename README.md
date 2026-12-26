@@ -2,8 +2,10 @@
 
 一份给此刻的你的夏日礼物：坐在海边藤椅上的实时 3D 少女，有海风、花草、天气、音乐与互动。
 
-## 打开
-GitHub Pages 发布后，直接打开 Pages 地址即可。
+## 永久在线地址
+
+- 3D 互动：https://wy20080113.github.io/haifeng-letter/
+- 海报：https://wy20080113.github.io/haifeng-letter/poster/
 
 ## 本地预览
 因为使用 ES Modules 和分片模型，不能直接双击 index.html。请在本目录运行：
