@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#b9c7f7">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
 <title>海风来信 · 星梦奇缘 | Alf</title>
 <style>
   *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -64,6 +66,11 @@
   .halo:after{inset:-28px;border-style:dashed;opacity:.55;animation-duration:15s;animation-direction:reverse}
   @keyframes spin{to{rotate:360deg}}@keyframes floaty{50%{translate:0 -9px;scale:1.04}}
   #loading b{font-size:18px;letter-spacing:.22em;font-weight:600}.loadmsg{font-size:11px;letter-spacing:.15em;opacity:.75}
+  .loadbar-row{display:flex;align-items:center;gap:11px;width:min(230px,64vw)}
+  .loadtrack{position:relative;flex:1;height:5px;border-radius:99px;background:rgba(255,248,242,.42);box-shadow:inset 0 1px 2px rgba(77,74,142,.17),0 1px 0 rgba(255,255,255,.34);overflow:hidden}
+  .loadtrack i{display:block;width:0%;height:100%;border-radius:inherit;background:linear-gradient(90deg,#fff6cb,#ffb7dc 52%,#c0acff);box-shadow:0 0 11px rgba(255,206,235,.95);transition:width .28s cubic-bezier(.2,.71,.3,1);position:relative}
+  .loadtrack i:after{content:"";position:absolute;right:-2px;top:50%;width:8px;height:8px;translate:0 -50%;border-radius:50%;background:#fffef2;box-shadow:0 0 10px 4px rgba(255,235,203,.95)}
+  #loadPct{width:38px;text-align:right;font-family:Georgia,"Times New Roman",serif;font-size:12px;letter-spacing:.06em;color:#3b427c;opacity:.84;font-variant-numeric:tabular-nums}
   .fx{position:fixed;inset:0;pointer-events:none;z-index:7;overflow:hidden}
   .petal{position:absolute;top:-8vh;width:13px;height:20px;border-radius:86% 12% 75% 24%;background:linear-gradient(145deg,#fff8fb,#ffb4d7 52%,#f18dbb);opacity:.72;filter:drop-shadow(0 2px 4px rgba(192,103,152,.18));animation:fall var(--dur,14s) linear infinite;animation-delay:var(--d,0s)}
   .petal.gold{background:linear-gradient(145deg,#fffde8,#ffe39e 52%,#efbc67);width:10px;height:15px}
@@ -106,7 +113,7 @@
   <button id="petalBtn" type="button">❀ 撒花瓣</button>
 </nav>
 <footer class="credit">“Alf - Silver Palace (3D Model)” by <a href="https://sketchfab.com/collector-x" target="_blank" rel="noopener">collector-x</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> · 已为网页修改（隐藏配件、程序骨骼动画、梦幻场景与互动）</footer>
-<div id="loading"><div class="halo"></div><b>星梦正在醒来</b><div class="loadmsg" id="loadmsg">正在接住一缕星光…</div></div>
+<div id="loading" role="status" aria-live="polite"><div class="halo"></div><b>星梦正在醒来</b><div class="loadbar-row"><div class="loadtrack" id="loadtrack" role="progressbar" aria-label="星梦加载进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="loadBar"></i></div><span id="loadPct">0%</span></div><div class="loadmsg" id="loadmsg">正在接住一缕星光…</div></div>
 <script type="module">
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
@@ -136,16 +143,33 @@ function burst(x,y,count=16,type='petal'){const fx=document.getElementById('fx')
 let gltfRoot=null,holder=null,bones={},rest={},ready=false,alfLit=false;
 const N={uL:'upperarm_l_0142',uR:'upperarm_r_0197',lL:'lowerarm_l_0143',lR:'lowerarm_r_0198',hL:'hand_l_0144',hR:'hand_r_0199',sp1:'spine_01_09',sp2:'spine_02_010',sp3:'spine_03_011',neck:'neck_01_012',head:'head_013',eyeL:'eyeBall_l_017',eyeR:'eyeBall_r_092'};
 const X=new THREE.Vector3(1,0,0),Y=new THREE.Vector3(0,1,0),Z=new THREE.Vector3(0,0,1);
-const gltfLoader=new GLTFLoader();
+const loadingEl=document.getElementById('loading'),loadBarEl=document.getElementById('loadBar'),loadPctEl=document.getElementById('loadPct'),loadMsgEl=document.getElementById('loadmsg'),loadTrackEl=document.getElementById('loadtrack');
+let shownPct=0;
+// Exact byte sizes of this preview's glTF, binary and 18 WebP textures. File bytes are read
+// from the streaming fetch; images reported by LoadingManager are added as they finish.
+const LOAD_SIZES={ 'scene.gltf':182799,'scene.bin':9613704,'MI_AlfDefault_C_Body01_A_baseColor.webp':496204,'MI_AlfDefault_C_Body01_B01_baseColor.webp':512324,'MI_AlfDefault_C_Cornea01_A.001_baseColor.webp':11844,'MI_AlfDefault_C_Duct01_A_baseColor.webp':53578,'MI_AlfDefault_C_Face01_A_baseColor.webp':52848,'MI_AlfDefault_C_Flamethrower01_A_baseColor.webp':178254,'MI_AlfDefault_C_Glass01_A_baseColor.webp':37896,'MI_AlfDefault_C_Hair01_A01_baseColor.webp':154004,'MI_AlfDefault_C_Hat01_A_baseColor.webp':136156,'MI_AlfDefault_C_IrisRing01_A_baseColor.webp':1938,'MI_AlfDefault_C_LashShadow01_A_baseColor.webp':1948,'MI_AlfDefault_C_Pupil01_A_baseColor.webp':26636,'MI_AlfDefault_C_Reactor01_A_baseColor.webp':225546,'MI_AlfDefault_C_Rifle01_A_baseColor.webp':137142,'MI_AlfDefault_C_Rifle01_B_baseColor.webp':26358,'MI_AlfDefault_C_Skin01_A_baseColor.webp':17548,'MI_AlfDefault_C_Special01_A_baseColor.webp':182390,'MI_AlfDefault_C_Suitcase01_A_baseColor.webp':95776 };
+const LOAD_TOTAL=Object.values(LOAD_SIZES).reduce((a,b)=>a+b,0),streamedBytes=new Map(),loadedImages=new Set();
+function paintLoad(p){p=Math.max(0,Math.min(100,p));if(p<=shownPct)return;shownPct=p;const r=Math.round(p);loadBarEl.style.width=r+'%';loadPctEl.textContent=r+'%';loadTrackEl.setAttribute('aria-valuenow',String(r));}
+function loadedBytesTotal(){let bytes=0;for(const n of streamedBytes.values())bytes+=n;for(const n of loadedImages)bytes+=LOAD_SIZES[n]||0;return bytes;}
+function progressFromBytes(){paintLoad(Math.min(97,loadedBytesTotal()/LOAD_TOTAL*100));}
+const nativeFetch=window.fetch.bind(window);
+window.fetch=(input,init)=>{const url=typeof input==='string'?input:input&&input.url||String(input),name=url.split('/').pop().split('?')[0];if(!url.includes('/model/')||!LOAD_SIZES[name])return nativeFetch(input,init);return nativeFetch(input,init).then(resp=>{if(!resp.ok||!resp.body)return resp;const reader=resp.clone().body.getReader();streamedBytes.set(name,0);(async()=>{try{for(;;){const {done,value}=await reader.read();if(done)break;streamedBytes.set(name,Math.min(LOAD_SIZES[name],(streamedBytes.get(name)||0)+value.byteLength));progressFromBytes();}}catch(_err){}})();return resp;});};
+const loadManager=new THREE.LoadingManager();
+const baseItemStart=loadManager.itemStart.bind(loadManager),baseItemEnd=loadManager.itemEnd.bind(loadManager);
+loadManager.itemStart=url=>{baseItemStart(url);};
+loadManager.itemEnd=url=>{const name=url.split('/').pop().split('?')[0];if(LOAD_SIZES[name]&&!streamedBytes.has(name)&&!loadedImages.has(name)){loadedImages.add(name);progressFromBytes();}baseItemEnd(url);};
+paintLoad(3);
+const gltfLoader=new GLTFLoader(loadManager);
 new Promise((resolve,reject)=>gltfLoader.load('./model/scene.gltf',resolve,undefined,reject)).then(g=>{
   const hide=/^Object_(470|536|537|538|539|540|541|566|567|568|590)$/;
   g.scene.traverse(o=>{if(o.isSkinnedMesh){if(hide.test(o.name))o.visible=false;o.frustumCulled=false;}});
   holder=new THREE.Group();holder.add(g.scene);scene.add(holder);gltfRoot=g.scene;
   for(const [k,name] of Object.entries(N)){const b=g.scene.getObjectByName(name);if(b){bones[k]=b;rest[k]=b.quaternion.clone();}}
   g.scene.updateMatrixWorld(true);
-  ready=true;window.__alfDream={bones,rest,state,nx:N,root:g.scene,holder,action:(k)=>action(k)};document.getElementById('loading').classList.add('done');document.getElementById('hint').classList.add('quiet');
+  ready=true;window.__alfDream={bones,rest,state,nx:N,root:g.scene,holder,action:(k)=>action(k)};window.__alfLoad={get pct(){return shownPct},get bytes(){return loadedBytesTotal()},total:LOAD_TOTAL};
+  paintLoad(100);loadMsgEl.textContent='星光已到，正在睁开眼睛…';setTimeout(()=>{loadingEl.classList.add('done');document.getElementById('hint').classList.add('quiet');},420);
   setTimeout(()=>{if(state.lastAction<0){state.waveStart=elapsed+.45;state.lastAction=elapsed;say(next('wave'),3100);}},200);
-}).catch(e=>{document.getElementById('loadmsg').textContent='模型载入失败：'+String(e).slice(0,120);console.error(e)});
+}).catch(e=>{loadMsgEl.textContent='星光走丢了，请刷新再试一次';loadBarEl.style.background='#ffd0da';console.error(e)});
 
 function useBone(k,axis,angle){const b=bones[k];if(!b||!Number.isFinite(angle))return;b.rotateOnWorldAxis(axis,angle);}
 const clock=new THREE.Clock();let elapsed=0,autoPausedAt=0;
