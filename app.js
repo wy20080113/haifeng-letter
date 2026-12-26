@@ -1051,7 +1051,7 @@ function styleCharacter(v) {
 }
 function captureBaseRig() {
   const nb = (n) => vrm.humanoid.getNormalizedBoneNode(n);
-  arms = { L: nb('leftUpperArm'), R: nb('rightUpperArm'), LL: nb('leftLowerArm'), RL: nb('rightLowerArm'), LH: nb('leftHand'), RH: nb('rightHand'), LS: nb('leftShoulder'), RS: nb('rightShoulder'), spine: nb('spine'), chest: nb('chest'), neck: nb('neck'), head: nb('head'), LT: nb('leftToes'), RT: nb('rightToes') };
+  arms = { L: nb('leftUpperArm'), R: nb('rightUpperArm'), LL: nb('leftLowerArm'), RL: nb('rightLowerArm'), LH: nb('leftHand'), RH: nb('rightHand'), LS: nb('leftShoulder'), RS: nb('rightShoulder'), spine: nb('spine'), chest: nb('chest'), neck: nb('neck'), head: nb('head'), LT: nb('leftToes'), RT: nb('rightToes'), LF: nb('leftFoot'), RF: nb('rightFoot'), leftShin: nb('leftLowerLeg'), rightShin: nb('rightLowerLeg') };
   for (const b of Object.values(arms)) if (b) b.rotation.order = 'XYZ';
 }
 function applyBasePose() {
@@ -1230,11 +1230,36 @@ function updateCharacter(t, dt) {
   arms.R.rotation.set((-1.35 * sway * (1 - waveW) + .4 * Math.sin(t * .57 + 1.2) * (1 - waveW) + (-2.2) * waveW) * DEG, mix(rUpperY, 2.5 + 2.0 * Math.sin(wavePhase * .5 + .1), waveW) * DEG, mix(rBaseZ, -28 + 2.25 * Math.sin(wavePhase + .45), waveW) * DEG);
   arms.RL.rotation.set((mix(.75 * Math.sin(t * .67 + 1) + .3 * Math.sin(t * .36 + .4), -1.0, waveW)) * DEG, mix(.4 * Math.sin(t * .52 + 1.4), 1.8, waveW) * DEG, mix(18 + 1.65 * b + 2.25 * Math.sin(t * .75 + .9) + .55 * Math.sin(t * .43 + .3), -46 + 19.5 * Math.sin(wavePhase + .24), waveW) * DEG);
   arms.RH.rotation.set((.5 * Math.sin(t * .61 + .7)) * DEG, mix(.4 * Math.sin(t * .85 + 1.2), -3.5, waveW) * DEG, mix(6 + 4.0 * Math.sin(t * .79 + 1.4) + 1.7 * Math.sin(t * 1.21 + .2), -3 + 26.5 * Math.sin(wavePhase - .32), waveW) * DEG);
+  // 灵动的手：安静时腕尖像在数花瓣，每隔几秒双前臂会轻轻浮起、翻腕、再落回去。
+  // All of this is layered on top of the breathing sway and never overrides the wave.
+  const handLift = Math.pow(.5 + .5 * Math.sin(animT * .54 + .4), 2.2);
+  const handTrill = Math.sin(animT * 1.72 + .2) * handLift;
+  const handFree = (1 - waveW);
+  arms.L.rotation.z += handLift * 5.5 * (1 - waveW * .65) * DEG;
+  arms.LL.rotation.z += (handLift * 7.5 + handTrill * 1.8) * (1 - waveW * .65) * DEG;
+  arms.LH.rotation.x += (handTrill * 5.5 + handLift * 2.4) * (1 - waveW * .65) * DEG;
+  arms.LH.rotation.y += handTrill * 4.2 * (1 - waveW * .65) * DEG;
+  arms.R.rotation.z -= handLift * 5.5 * handFree * DEG;
+  arms.RL.rotation.z -= (handLift * 7.5 + Math.sin(animT * 1.72 + 1.0) * handLift * 1.8) * handFree * DEG;
+  arms.RH.rotation.x += (Math.sin(animT * 1.72 + 1.0) * 5.5 * handLift + handLift * 2.4) * handFree * DEG;
+  arms.RH.rotation.y += Math.sin(animT * 1.72 + 1.0) * 4.2 * handLift * handFree * DEG;
   // Relaxed ankle/toe micro-motion keeps her from looking frozen between waves.
   if (arms.LT && arms.RT) {
     const tapL = Math.pow(Math.max(0, Math.sin(animT * 1.55)), 6), tapR = Math.pow(Math.max(0, Math.sin(animT * 1.55 + 2.1)), 6);
     arms.LT.rotation.set(((1.6 * Math.sin(animT * .83)) - 2.8 * tapL) * DEG, 0, (1.2 * Math.sin(animT * .71)) * DEG, 'XYZ');
     arms.RT.rotation.set(((-1.5 * Math.sin(animT * .77 + .6)) - 2.6 * tapR) * DEG, 0, (-1.0 * Math.sin(animT * .67 + .4)) * DEG, 'XYZ');
+  }
+  // 活泼的脚：小腿像坐在高脚椅上一样轻轻前后晃，两只脚错开节奏地抬跟、
+  // 点地、脚尖打拍子；全部是小角度，鞋跟着地，不会掉下椅子。
+  if (arms.LF && arms.RF && arms.leftShin && arms.rightShin) {
+    const swingL = 1.65 * Math.sin(animT * .86 + .15) + .55 * Math.sin(animT * 1.37 + .6);
+    const swingR = 1.65 * Math.sin(animT * .86 + 2.25) + .55 * Math.sin(animT * 1.37 + 2.5);
+    arms.leftShin.rotation.set((BASE.leftLowerLeg[0] + swingL) * DEG, BASE.leftLowerLeg[1] * DEG, BASE.leftLowerLeg[2] * DEG, 'XYZ');
+    arms.rightShin.rotation.set((BASE.rightLowerLeg[0] + swingR) * DEG, BASE.rightLowerLeg[1] * DEG, BASE.rightLowerLeg[2] * DEG, 'XYZ');
+    const bounceL = Math.pow(Math.max(0, Math.sin(animT * .92 + .2)), 3);
+    const bounceR = Math.pow(Math.max(0, Math.sin(animT * .92 + 2.5)), 3);
+    arms.LF.rotation.set((BASE.leftFoot[0] + 4.8 * bounceL + 1.3 * Math.sin(animT * .74 + .2)) * DEG, (BASE.leftFoot[1] + 1.9 * Math.sin(animT * .63 + .5)) * DEG, (BASE.leftFoot[2] + 1.2 * Math.sin(animT * .52 + .4)) * DEG, 'XYZ');
+    arms.RF.rotation.set((BASE.rightFoot[0] + 4.8 * bounceR + 1.3 * Math.sin(animT * .74 + 2.4)) * DEG, (BASE.rightFoot[1] + 1.9 * Math.sin(animT * .63 + 2.7)) * DEG, (BASE.rightFoot[2] + 1.2 * Math.sin(animT * .52 + 2.1)) * DEG, 'XYZ');
   }
   if (petW > .001) {
     // She hugs the affection with a tiny shoulder lift and a contented wiggle.
@@ -1672,7 +1697,7 @@ function frame(now) {
 
 /* Read-only-ish inspection hooks used by the delivery QA scripts. */
 window.__seaV15 = {
-  build: '20261226-1326',
+  build: '20261226-1328',
   state, get ready() { return ready; }, get vrm() { return vrm; }, get camera() { return camera; }, get controls() { return controls; }, get scene() { return scene; }, get renderer() { return renderer; },
   weather, setWeather,
   replyCatalog() { const out = {}; for (const k of Object.keys(replyLists)) out[k] = [...replyLists[k]]; return out; },
