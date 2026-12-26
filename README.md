@@ -1,4 +1,4 @@
-﻿# 海风来信
+# 海风来信
 
 一份给此刻的你的夏日礼物：坐在海边藤椅上的实时 3D 少女，有海风、花草、天气、音乐与互动。
 
@@ -6,6 +6,7 @@
 
 - 3D 互动：https://wy20080113.github.io/haifeng-letter/
 - 海报：https://wy20080113.github.io/haifeng-letter/poster/
+- 新角色「星梦来信」互动预览（Alf）：https://wy20080113.github.io/haifeng-letter/alf/
 
 ## 本地预览
 因为使用 ES Modules 和分片模型，不能直接双击 index.html。请在本目录运行：
@@ -20,3 +21,9 @@ python -m http.server 8766 --bind 127.0.0.1
 - 角色底模：Project XiaoChun / FireTable，非商业赠送，请勿商用或二次分发底模。
 - 扫描植物素材：Poly Haven（CC0）。
 - 其余场景、藤椅、动态、文案、海报与视觉设计：本项目原创。
+
+### 新角色 Alf - Silver Palace（星梦来信预览）
+
+“Alf - Silver Palace (3D Model)” (https://sketchfab.com/3d-models/alf-silver-palace-3d-model-7980dd2cb5bd42249afb8922594b19e4) by collector-x (https://sketchfab.com/collector-x), licensed under CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/).
+
+修改说明：移除了不属于角色的武器、反应堆与行李箱道具；贴图转换为 WebP 并重新打包 glTF；加入程序化骨骼动画、梦幻场景、互动与对白。修改后的 Alf 模型继续按 CC BY-SA 4.0 提供。原许可全文见 `alf/model/license.txt`。

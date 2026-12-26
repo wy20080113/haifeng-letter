@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#b9c7f7">
+<title>海风来信 · 星梦奇缘 | Alf</title>
+<style>
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#a9bde2;color:#253d69;font-family:"Noto Serif SC","Songti SC","STSong",Georgia,serif}
+  button{font:inherit;cursor:pointer}
+  #sky{position:fixed;inset:0;overflow:hidden;isolation:isolate;background:
+    radial-gradient(60% 44% at 74% 18%,rgba(255,249,211,.98) 0%,rgba(255,220,240,.72) 24%,rgba(255,220,240,0) 61%),
+    radial-gradient(75% 58% at 18% 36%,rgba(255,207,235,.68) 0%,rgba(255,207,235,0) 68%),
+    radial-gradient(90% 68% at 82% 76%,rgba(121,221,239,.62) 0%,rgba(121,221,239,0) 72%),
+    linear-gradient(158deg,#999be9 0%,#c2b7f4 24%,#f6cfe6 49%,#bfe2f5 73%,#7edbd9 100%)}
+  #sky:before{content:"";position:absolute;inset:-20%;z-index:-2;background:conic-gradient(from 230deg at 56% 42%,transparent,rgba(255,249,195,.28),transparent 22%,rgba(164,238,255,.23),transparent 46%,rgba(255,180,225,.24),transparent 68%);filter:blur(28px);animation:aurora 26s linear infinite}
+  @keyframes aurora{to{rotate:360deg}}
+  .moon{position:absolute;z-index:-1;right:11%;top:10%;width:clamp(120px,19vw,250px);aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle at 36% 31%,#fffef2 0%,#fff7cb 41%,#ffe9a8 67%,rgba(255,224,177,.16) 100%);
+    box-shadow:0 0 24px #fff6c7,0 0 88px 34px rgba(255,238,204,.59),0 0 185px 78px rgba(255,190,228,.25);opacity:.96}
+  .moon:before,.moon:after{content:"";position:absolute;border-radius:50%;background:rgba(238,202,154,.21);filter:blur(1px)}
+  .moon:before{width:26%;height:22%;left:19%;top:29%}.moon:after{width:17%;height:15%;left:57%;top:55%;box-shadow:19px 22px 0 -4px rgba(238,202,154,.16)}
+  .stars,.dust,.petals{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:1}
+  .star{position:absolute;width:6px;height:6px;border-radius:50%;background:#fffceb;box-shadow:0 0 8px 3px rgba(255,246,207,.84);animation:twinkle var(--dur,4s) ease-in-out infinite;animation-delay:var(--d,0s)}
+  @keyframes twinkle{0%,100%{opacity:.15;scale:.6}50%{opacity:1;scale:1.25}}
+  .nebula{position:absolute;border-radius:50%;filter:blur(46px);opacity:.45;animation:drift var(--dur,22s) ease-in-out infinite alternate}
+  .nebula.n1{width:48vw;height:32vw;left:-9vw;top:18%;background:#ff9fd6}
+  .nebula.n2{width:54vw;height:34vw;right:-13vw;top:44%;background:#71e2ef;animation-delay:-8s}
+  .nebula.n3{width:42vw;height:23vw;left:24%;bottom:-11vw;background:#c3a7ff;animation-delay:-15s}
+  @keyframes drift{to{translate:4vw -3vh;scale:1.12}}
+  .clouds{position:absolute;left:-8%;right:-8%;bottom:-8%;height:34%;z-index:2;pointer-events:none;filter:blur(12px);opacity:.76;
+    background:radial-gradient(30% 50% at 18% 71%,#fff5fb 0%,rgba(255,245,251,0) 100%),radial-gradient(36% 56% at 48% 75%,#ffedf9 0%,rgba(255,237,249,0) 100%),radial-gradient(34% 58% at 79% 70%,#f4f0ff 0%,rgba(244,240,255,0) 100%)}
+  #scene{position:fixed;inset:0;width:100%;height:100%;z-index:3;display:block;outline:none;touch-action:none;cursor:grab}
+  #scene:active{cursor:grabbing}
+  .vignette{position:fixed;inset:0;z-index:4;pointer-events:none;background:radial-gradient(ellipse at 50% 46%,transparent 45%,rgba(48,52,108,.21) 100%)}
+  .top{position:fixed;z-index:8;top:calc(14px + env(safe-area-inset-top));left:clamp(16px,3.4vw,50px);right:clamp(16px,3.4vw,50px);display:flex;align-items:center;justify-content:space-between;pointer-events:none}
+  .brand{display:flex;align-items:center;gap:9px;color:#26436b;text-decoration:none;pointer-events:auto;text-shadow:0 1px 10px rgba(255,249,224,.8)}
+  .brand svg{width:30px;height:30px;color:#d35685;filter:drop-shadow(0 0 8px rgba(255,232,240,.9))}
+  .brand b{display:block;font-size:17px;letter-spacing:.2em;font-weight:700}.brand small{display:block;font-family:Georgia,serif;font-size:7.5px;letter-spacing:.21em;margin-top:3px;font-weight:600}
+  .toplink{pointer-events:auto;text-decoration:none;color:#28406f;padding:8px 13px;border-radius:99px;font-size:11px;letter-spacing:.07em;background:rgba(255,249,235,.45);border:1px solid rgba(255,255,246,.7);backdrop-filter:blur(13px);box-shadow:0 5px 20px rgba(82,61,119,.12)}
+  .intro{position:fixed;z-index:8;top:calc(84px + env(safe-area-inset-top));left:clamp(18px,3.7vw,60px);pointer-events:none;text-shadow:0 1px 0 rgba(255,255,255,.5),0 0 24px rgba(255,244,255,.7)}
+  .intro .small{font-size:10px;letter-spacing:.29em;color:rgba(41,58,110,.75);display:flex;align-items:center;gap:10px;margin:0 0 8px}
+  .intro .small:before{content:"";width:26px;height:1px;background:rgba(41,58,110,.5)}
+  .intro h1{margin:0;font-weight:600;font-size:clamp(25px,3.3vw,44px);line-height:1.3;letter-spacing:.07em;color:#263b70}
+  .intro h1 em{font-style:normal;color:#b24881}
+  .intro p{margin:9px 0 0;font-size:12px;letter-spacing:.12em;color:rgba(40,58,107,.69)}
+  .speech{position:fixed;z-index:10;left:56%;top:32%;max-width:min(285px,57vw);padding:10px 16px;border-radius:19px 19px 19px 5px;background:rgba(255,250,243,.94);border:1px solid rgba(255,255,255,.92);box-shadow:0 14px 36px rgba(67,58,118,.18),inset 0 1px 0 #fff;color:#33456f;font-size:14px;letter-spacing:.045em;line-height:1.55;opacity:0;translate:0 7px;transition:opacity .25s ease,translate .25s ease;pointer-events:none}
+  .speech.show{opacity:1;translate:0 0}
+  .dock{position:fixed;z-index:11;left:50%;bottom:calc(24px + env(safe-area-inset-bottom));translate:-50% 0;display:flex;align-items:center;justify-content:center;gap:10px;max-width:calc(100vw - 24px);padding:9px;border-radius:99px;background:rgba(247,244,255,.3);border:1px solid rgba(255,255,255,.5);box-shadow:0 15px 42px rgba(58,53,120,.23),inset 0 1px 0 rgba(255,255,255,.62);backdrop-filter:blur(17px) saturate(1.2)}
+  .dock button{appearance:none;border:1px solid rgba(255,255,255,.62);border-radius:99px;height:46px;padding:0 17px;display:inline-flex;align-items:center;justify-content:center;gap:6px;font-size:12px;font-weight:600;letter-spacing:.055em;color:#314675;background:rgba(254,250,244,.73);box-shadow:0 6px 17px rgba(66,54,118,.13),inset 0 1px 0 rgba(255,255,255,.85);transition:transform .18s ease,background .2s ease,box-shadow .2s ease;white-space:nowrap}
+  .dock button:hover{background:rgba(255,252,247,.95);transform:translateY(-2px);box-shadow:0 9px 21px rgba(66,54,118,.19),inset 0 1px 0 #fff}
+  .dock button:active{transform:scale(.95)}
+  .dock button.primary{color:#fff8e8;background:linear-gradient(145deg,#d574b5,#a95ac3);border-color:rgba(255,234,247,.76);box-shadow:0 8px 23px rgba(141,62,146,.34),inset 0 1px 0 rgba(255,255,255,.35)}
+  .dock button.primary:hover{background:linear-gradient(145deg,#dd83bd,#b466cc)}
+  .hint{position:fixed;z-index:9;left:50%;bottom:calc(91px + env(safe-area-inset-bottom));translate:-50% 0;pointer-events:none;color:rgba(38,55,103,.68);font-size:10px;letter-spacing:.12em;white-space:nowrap;background:rgba(255,248,249,.38);padding:6px 13px;border-radius:99px;border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(8px);transition:opacity .8s}
+  .hint.quiet{opacity:.38}
+  .credit{position:fixed;z-index:10;left:50%;bottom:calc(5px + env(safe-area-inset-bottom));translate:-50% 0;font-size:8.5px;line-height:1.1;color:rgba(43,57,105,.72);text-align:center;white-space:nowrap;pointer-events:auto;text-shadow:0 1px 4px rgba(255,248,241,.75)}
+  .credit a{color:inherit;text-underline-offset:2px}
+  #loading{position:fixed;inset:0;z-index:50;background:linear-gradient(160deg,#b9b4f2,#ffd4e8 52%,#aee6e8);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:17px;color:#374777;transition:opacity .7s ease,visibility .7s}
+  #loading.done{opacity:0;visibility:hidden;pointer-events:none}
+  .halo{width:72px;height:72px;border-radius:50%;position:relative;background:radial-gradient(circle at 40% 36%,#fffbe4,#ffd6e9 51%,#b9b5ff);box-shadow:0 0 35px rgba(255,239,208,.95),0 0 70px rgba(225,176,255,.8);animation:floaty 2.7s ease-in-out infinite}
+  .halo:before,.halo:after{content:"";position:absolute;inset:-16px;border-radius:50%;border:1px solid rgba(255,255,240,.75);animation:spin 9s linear infinite}
+  .halo:after{inset:-28px;border-style:dashed;opacity:.55;animation-duration:15s;animation-direction:reverse}
+  @keyframes spin{to{rotate:360deg}}@keyframes floaty{50%{translate:0 -9px;scale:1.04}}
+  #loading b{font-size:18px;letter-spacing:.22em;font-weight:600}.loadmsg{font-size:11px;letter-spacing:.15em;opacity:.75}
+  .fx{position:fixed;inset:0;pointer-events:none;z-index:7;overflow:hidden}
+  .petal{position:absolute;top:-8vh;width:13px;height:20px;border-radius:86% 12% 75% 24%;background:linear-gradient(145deg,#fff8fb,#ffb4d7 52%,#f18dbb);opacity:.72;filter:drop-shadow(0 2px 4px rgba(192,103,152,.18));animation:fall var(--dur,14s) linear infinite;animation-delay:var(--d,0s)}
+  .petal.gold{background:linear-gradient(145deg,#fffde8,#ffe39e 52%,#efbc67);width:10px;height:15px}
+  @keyframes fall{0%{translate:var(--x0,0) -10vh;rotate:0deg}50%{translate:calc(var(--x0,0) + var(--drift,80px)) 53vh;rotate:250deg}100%{translate:calc(var(--x0,0) + var(--drift,80px) * -0.4) 112vh;rotate:520deg}}
+  .burst{position:absolute;width:16px;height:22px;border-radius:86% 12% 75% 24%;background:linear-gradient(145deg,#fff8ff,#ffacd5 52%,#e87cb4);opacity:0;animation:pop var(--dur,.9s) cubic-bezier(.19,.68,.33,1) forwards}
+  @keyframes pop{0%{opacity:.95;translate:0 0;rotate:0deg;scale:.4}100%{opacity:0;translate:var(--dx) var(--dy);rotate:var(--rot);scale:1.1}}
+  .heart{position:absolute;font-family:Georgia,serif;color:#ffcbdf;font-size:20px;text-shadow:0 0 10px #fff,0 0 18px #ffb5d9;pointer-events:none;animation:pop var(--dur,.95s) cubic-bezier(.19,.68,.33,1) forwards}
+  @media (max-width:760px){
+    .top{top:calc(12px + env(safe-area-inset-top));left:16px;right:14px}.brand svg{width:25px;height:25px}.brand b{font-size:14px}.brand small{font-size:6.3px}.toplink{font-size:10px;padding:7px 10px}
+    .intro{top:calc(67px + env(safe-area-inset-top));left:19px}.intro .small{font-size:8px;letter-spacing:.2em;margin-bottom:6px}.intro h1{font-size:28px}.intro p{font-size:10px;letter-spacing:.06em;margin-top:5px}
+    .moon{right:-3%;top:7%;width:126px}.nebula{filter:blur(30px)}
+    .speech{left:auto;right:11px;top:auto;bottom:calc(118px + env(safe-area-inset-bottom));max-width:72vw;font-size:12px;padding:8px 13px;border-radius:18px 18px 5px 18px}
+    .dock{bottom:calc(23px + env(safe-area-inset-bottom));gap:5px;padding:6px;max-width:calc(100vw - 12px)}.dock button{height:43px;padding:0 10px;font-size:10.8px;gap:3px;letter-spacing:.01em}
+    .hint{bottom:calc(82px + env(safe-area-inset-bottom));font-size:9px;padding:5px 10px}
+    .credit{bottom:calc(3px + env(safe-area-inset-bottom));font-size:7px;max-width:96vw;white-space:normal}
+  }
+  @media (max-width:360px){.dock button{padding:0 10px;font-size:10.5px}.intro h1{font-size:24px}}
+  @media (prefers-reduced-motion:reduce){.petal,.star,.nebula,.moon,.halo,.halo:before,.halo:after,#sky:before{animation:none!important}}
+</style>
+<script type="importmap">{"imports":{"three":"../js/three.module.min.js","three/addons/":"../js/addons/"}}</script>
+</head>
+<body>
+<div id="sky"><div class="nebula n1"></div><div class="nebula n2"></div><div class="nebula n3"></div><div class="moon"></div><div class="clouds"></div></div>
+<div class="stars" id="stars"></div>
+<div class="petals" id="petals"></div>
+<canvas id="scene" tabindex="0" aria-label="粉发少女 Alf 的星梦实时互动，拖动旋转，轻触她会回应"></canvas>
+<div class="vignette"></div>
+<div class="fx" id="fx"></div>
+<header class="top">
+  <a class="brand" href="../"><svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round"><path d="M16 5.4C12.6 8.5 12.6 11.7 16 14.5c3.4-2.8 3.4-6 0-9.1ZM16 26.6c-3.4-3.1-3.4-6.3 0-9.1 3.4 2.8 3.4 6 0 9.1ZM5.4 16c3.1-3.4 6.3-3.4 9.1 0-2.8 3.4-6 3.4-9.1 0ZM26.6 16c-3.1-3.4-6.3-3.4-9.1 0 2.8 3.4 6 3.4 9.1 0Z"/><circle cx="16" cy="16" r="2.5"/></g></svg><span><b>星梦来信</b><small>A LETTER FROM THE STARS</small></span></a>
+  <a class="toplink" href="../">回到原版 ↗</a>
+</header>
+<section class="intro"><p class="small">给此刻的你 · TO YOU</p><h1>在星光里，<br><em>再见你一面。</em></h1><p>新朋友 Alf · 粉色的梦与微风</p></section>
+<div class="speech" id="speech" role="status" aria-live="polite"><span id="speechText"></span></div>
+<button class="hint" id="hint" type="button" tabindex="-1">拖动旋转 · 轻触她 · 她会回应你的视线</button>
+<nav class="dock" aria-label="和 Alf 互动">
+  <button class="primary" id="waveBtn" type="button">☾ 打个招呼</button>
+  <button id="patBtn" type="button">✿ 摸摸头</button>
+  <button id="spinBtn" type="button">✦ 转个圈</button>
+  <button id="petalBtn" type="button">❀ 撒花瓣</button>
+</nav>
+<footer class="credit">“Alf - Silver Palace (3D Model)” by <a href="https://sketchfab.com/collector-x" target="_blank" rel="noopener">collector-x</a> · <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> · 已为网页修改（隐藏配件、程序骨骼动画、梦幻场景与互动）</footer>
+<div id="loading"><div class="halo"></div><b>星梦正在醒来</b><div class="loadmsg" id="loadmsg">正在接住一缕星光…</div></div>
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+
+const canvas=document.getElementById('scene'), renderer=new THREE.WebGLRenderer({canvas,antialias:true,alpha:true,powerPreference:'high-performance'});
+renderer.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<700?1.4:2)); renderer.setSize(innerWidth,innerHeight); renderer.outputColorSpace=THREE.SRGBColorSpace; renderer.setClearColor(0x000000,0);
+const scene=new THREE.Scene(), camera=new THREE.PerspectiveCamera(31,innerWidth/innerHeight,.05,50), target=new THREE.Vector3(0,.79,0);
+const controls=new OrbitControls(camera,canvas); controls.target.copy(target); controls.enableDamping=true; controls.dampingFactor=.065; controls.enablePan=false; controls.minDistance=2.5; controls.maxDistance=6.8; controls.minPolarAngle=Math.PI*.36; controls.maxPolarAngle=Math.PI*.59; controls.autoRotate=true; controls.autoRotateSpeed=.36; controls.rotateSpeed=.65; controls.zoomSpeed=.7;
+function frameCamera(){const aspect=innerWidth/innerHeight,half=Math.tan(THREE.MathUtils.degToRad(camera.fov*.5));const fitH=1.72/(2*half),fitW=1.22/(2*half*aspect);return Math.max(fitH,fitW)*1.02;}
+let homeDist=frameCamera();
+function setHome(instant=false){homeDist=frameCamera();camera.position.set(.16,1.08,homeDist);controls.target.copy(target);controls.update();}
+setHome(true);
+
+// stars & ambient petals
+const stars=document.getElementById('stars'),petals=document.getElementById('petals');let seed=20261226;const rnd=()=>{seed=(seed*16807)%2147483647;return seed/2147483647};
+for(let i=0;i<66;i++){const s=document.createElement('i');s.className='star';s.style.left=(rnd()*100)+'%';s.style.top=(rnd()*62)+'%';s.style.setProperty('--dur',(2.4+rnd()*4.2)+'s');s.style.setProperty('--d',(-rnd()*7)+'s');const o=.35+rnd()*.85;s.style.width=s.style.height=(2.5+rnd()*4.8)+'px';s.style.opacity=o;stars.appendChild(s);}
+for(let i=0;i<20;i++){const p=document.createElement('i');p.className='petal'+(i%3===0?' gold':'');p.style.left=(rnd()*105-5)+'%';p.style.setProperty('--dur',(11+rnd()*12)+'s');p.style.setProperty('--d',(-rnd()*22)+'s');p.style.setProperty('--drift',(35+rnd()*110)+'px');p.style.setProperty('--x0',(rnd()*50-25)+'px');const sc=.55+rnd()*.85;p.style.scale=sc;petals.appendChild(p);}
+
+const state={time:0,waveStart:-99,nodStart:-99,patStart:-99,spinStart:-99,pointerX:0,pointerY:0,lastPointer:0,lastAction:-99};
+const PULSE=(t,start,dur,up,down)=>{const a=t-start;if(a<=0||a>=dur)return 0;if(a<up)return a/up<.5?2*(a/up)**2:1-2*(1-a/up)**2;if(a>dur-down){let x=(dur-a)/down;return x*x*(3-2*x)}return 1;};
+const speech=document.getElementById('speech'),speechText=document.getElementById('speechText'); let speechTimer=0;
+function say(text,dur=3000){speechText.textContent=text;speech.classList.remove('show');void speech.offsetWidth;speech.classList.add('show');clearTimeout(speechTimer);speechTimer=setTimeout(()=>speech.classList.remove('show'),dur);}
+const lines={wave:['嗨，我在星梦的另一边看见你啦。','你好呀，我是 Alf。今天也请多指教。','挥挥手——把今天的烦恼都交给星风吧。','你一来，连月亮都变得软绵绵的了。','想和我说什么？我会认真听的。','星星说，今天会有好事发生哦。','你好，远道而来的人。要不要一起做一场梦？','这一下，是只给你的秘密招呼。'],pat:['嗯…头顶被摸得暖暖的。','嘿嘿，有点像被小动物蹭了一下。','再摸一小会儿也可以哦。','这是星梦里的特别招待吗？','头发会乱掉的啦……不过很舒服。','谢谢你，今天的心情忽然变轻了。','眼睛都快眯成月牙啦。'],spin:['转一圈给你看——裙子会开花哦！','星屑跟着我转了三百六十度。','看好了，这是梦游仙境的招牌舞步。','呼——转得有点晕，但很开心。'],petal:['送你一场星梦里的花雨。','每一片花瓣都藏着一个小愿望。','旋转、落下——这是粉色的流星。','接住啦！这是来自梦境的礼物。'],idle:['今晚的月色很温柔。','我一直在这里，等你来。','你说话的时候，星星也会安静地听。','今天的风，有樱花味呢。','再待一会儿吧，梦还长着呢。'],poke:['呀，这里有点痒。','裙角被你碰到啦，嘿嘿。','我在这里呢，没有躲开哦。','你想和我玩什么？','一闪一闪的，是我心跳的声音。']};
+const cursor={wave:0,pat:0,spin:0,petal:0,idle:0,poke:0};const next=k=>lines[k][cursor[k]++%lines[k].length];
+function burst(x,y,count=16,type='petal'){const fx=document.getElementById('fx');for(let i=0;i<count;i++){const el=document.createElement('i');if(type==='heart'){el.className='heart';el.textContent=['♡','✦','✧','♡'][i%4];}else{el.className='burst';el.style.background=['linear-gradient(145deg,#fff8ff,#ffb0d4 52%,#ef78b5)','linear-gradient(145deg,#fffce8,#ffe294 52%,#efb65d)','linear-gradient(145deg,#f7fbff,#c1dcff 52%,#9bbde9)'][i%3];}el.style.left=(x+(Math.random()-.5)*34)+'px';el.style.top=(y+(Math.random()-.5)*12)+'px';const a=Math.random()*Math.PI*2,d=32+Math.random()*135;el.style.setProperty('--dx',Math.cos(a)*d+'px');el.style.setProperty('--dy',(-45+Math.sin(a)*d-25)+'px');el.style.setProperty('--rot',(Math.random()*560-240)+'deg');el.style.setProperty('--dur',(.75+Math.random()*.55)+'s');fx.appendChild(el);setTimeout(()=>el.remove(),1500);}}
+let gltfRoot=null,holder=null,bones={},rest={},ready=false,alfLit=false;
+const N={uL:'upperarm_l_0142',uR:'upperarm_r_0197',lL:'lowerarm_l_0143',lR:'lowerarm_r_0198',hL:'hand_l_0144',hR:'hand_r_0199',sp1:'spine_01_09',sp2:'spine_02_010',sp3:'spine_03_011',neck:'neck_01_012',head:'head_013',eyeL:'eyeBall_l_017',eyeR:'eyeBall_r_092'};
+const X=new THREE.Vector3(1,0,0),Y=new THREE.Vector3(0,1,0),Z=new THREE.Vector3(0,0,1);
+const gltfLoader=new GLTFLoader();
+new Promise((resolve,reject)=>gltfLoader.load('./model/scene.gltf',resolve,undefined,reject)).then(g=>{
+  const hide=/^Object_(470|536|537|538|539|540|541|566|567|568|590)$/;
+  g.scene.traverse(o=>{if(o.isSkinnedMesh){if(hide.test(o.name))o.visible=false;o.frustumCulled=false;}});
+  holder=new THREE.Group();holder.add(g.scene);scene.add(holder);gltfRoot=g.scene;
+  for(const [k,name] of Object.entries(N)){const b=g.scene.getObjectByName(name);if(b){bones[k]=b;rest[k]=b.quaternion.clone();}}
+  g.scene.updateMatrixWorld(true);
+  ready=true;window.__alfDream={bones,rest,state,nx:N,root:g.scene,holder,action:(k)=>action(k)};document.getElementById('loading').classList.add('done');document.getElementById('hint').classList.add('quiet');
+  setTimeout(()=>{if(state.lastAction<0){state.waveStart=elapsed+.45;state.lastAction=elapsed;say(next('wave'),3100);}},200);
+}).catch(e=>{document.getElementById('loadmsg').textContent='模型载入失败：'+String(e).slice(0,120);console.error(e)});
+
+function useBone(k,axis,angle){const b=bones[k];if(!b||!Number.isFinite(angle))return;b.rotateOnWorldAxis(axis,angle);}
+const clock=new THREE.Clock();let elapsed=0,autoPausedAt=0;
+controls.addEventListener('start',()=>{controls.autoRotate=false;clearTimeout(autoPausedAt);});
+controls.addEventListener('end',()=>{autoPausedAt=setTimeout(()=>{if(!state.spinning)controls.autoRotate=true;},4500);});
+function action(kind){if(!ready)return;state.lastAction=elapsed;const now=elapsed;state.lastPointer=elapsed;
+ if(kind==='wave'){state.waveStart=now;say(next('wave'));}
+ else if(kind==='pat'){state.patStart=now;state.nodStart=-99;say(next('pat'));burst(innerWidth*.51,innerHeight*.29,11,'heart');}
+ else if(kind==='spin'){state.spinStart=now;state.spinning=true;controls.autoRotate=false;say(next('spin'));burst(innerWidth*.5,innerHeight*.48,22);}
+ else if(kind==='petal'){say(next('petal'));burst(innerWidth*.5,innerHeight*.4,26);}
+ else if(kind==='poke'){state.nodStart=now+.1;say(next('poke'),2300);burst(innerWidth*.5,innerHeight*.55,8,'heart');}
+}
+document.getElementById('waveBtn').addEventListener('click',()=>action('wave'));document.getElementById('patBtn').addEventListener('click',()=>action('pat'));document.getElementById('spinBtn').addEventListener('click',()=>action('spin'));document.getElementById('petalBtn').addEventListener('click',()=>action('petal'));
+addEventListener('pointermove',e=>{state.pointerX=(e.clientX/innerWidth)*2-1;state.pointerY=1-e.clientY/innerHeight*2;state.lastPointer=elapsed;});
+let down=null;canvas.addEventListener('pointerdown',e=>{down={x:e.clientX,y:e.clientY,t:performance.now()}});canvas.addEventListener('pointerup',e=>{if(!down||Math.hypot(e.clientX-down.x,e.clientY-down.y)>7||performance.now()-down.t>500) {down=null;return;}down=null;action(e.clientY<innerHeight*.43?'pat':'poke');});
+function onResize(){renderer.setPixelRatio(Math.min(devicePixelRatio||1,innerWidth<700?1.4:2));renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.updateProjectionMatrix();const d=frameCamera();const dir=camera.position.clone().sub(controls.target).normalize();if(Math.abs(camera.position.distanceTo(controls.target)-homeDist)<.45)camera.position.copy(controls.target).addScaledVector(dir,d);homeDist=d;}
+addEventListener('resize',onResize);
+let nextIdle=4.8;
+function frame(){
+ requestAnimationFrame(frame);const dt=Math.min(clock.getDelta(),.05);elapsed+=dt;state.time=elapsed;if(ready){
+   if(!gltfRoot)return;
+   // pointer gaze and independent idle curiosity
+   const fresh=elapsed-state.lastPointer<2.5;const px=fresh?state.pointerX:.25*Math.sin(elapsed*.43)+.12*Math.sin(elapsed*.93+.6);const py=fresh?state.pointerY:.12*Math.sin(elapsed*.55+.3);
+   const waveW=PULSE(elapsed,state.waveStart,3.9,.48,.75);const patW=PULSE(elapsed,state.patStart,3.1,.5,.85);const nodW=PULSE(elapsed,state.nodStart,2.1,.2,.6);
+   const su=clamp((elapsed-state.spinStart)/2.9,0,1);const spinW=su>0&&su<1?Math.sin(Math.PI*su):0;if(su>=1&&state.spinning){state.spinning=false;controls.autoRotate=true;}const spinAngle=su>0?su*su*(3-2*su)*Math.PI*2:0;
+   const phase=elapsed;
+   // reset animated bones to rest every frame
+   for(const k in bones)bones[k].quaternion.copy(rest[k]);gltfRoot.updateMatrixWorld(true);
+   holder.rotation.y=spinAngle+.025*Math.sin(elapsed*.33);
+   const bob=.007*Math.sin(elapsed*1.65)+.004*Math.sin(elapsed*.72);
+   holder.position.y=bob;
+   // body breathing / stretch
+   useBone('sp1',X,.008*Math.sin(elapsed*1.45));useBone('sp2',X,.011*Math.sin(elapsed*1.62));
+   useBone('sp3',Z,.014*Math.sin(elapsed*.57)+.035*Math.sin(phase*.66)*patW);
+   useBone('neck',Y,(.05*px+.025*Math.sin(elapsed*.47))*(1-spinW));useBone('neck',X,-.025*py);
+   let headY=.14*px+.055*Math.sin(elapsed*.36+.8)+.035*Math.sin(elapsed*.79)*patW;
+   let headX=-.05*py+.022*Math.sin(elapsed*.9);
+   headX+=nodW*.14*Math.sin((elapsed-state.nodStart)*Math.PI*2*1.55);
+   let headZ=.065*Math.sin(elapsed*.51+.2)+.115*patW*Math.sin(Math.min(1,Math.max(0,(elapsed-state.patStart)/.55))*Math.PI/2);
+   useBone('head',Y,headY);useBone('head',X,headX);useBone('head',Z,headZ);
+   gltfRoot.updateMatrixWorld(true);
+   // eyes follow pointer / curiosity (subtle)
+   useBone('eyeL',Y,px*.11);useBone('eyeR',Y,px*.11);useBone('eyeL',X,-py*.06);useBone('eyeR',X,-py*.06);
+   // arms: lowered natural pose; right arm (screen right) raises for greeting
+   const breath=.022*Math.sin(elapsed*1.62);
+   let lZ=-.34+breath+spinW*.50+.035*patW+.02*Math.sin(elapsed*.61);
+   let rZ=(1-waveW)*(-.34+breath+spinW*.50+.035*patW+.02*Math.sin(elapsed*.64+.5))+waveW*.72;
+   useBone('uL',Z,lZ);useBone('uR',Z,rZ);
+   useBone('lL',X,.025*Math.sin(elapsed*.71));useBone('lR',X,.025*Math.sin(elapsed*.69+.5));
+   useBone('lR',Z,(.06*Math.sin(elapsed*.78)+waveW*(1.22+.16*Math.sin((elapsed-state.waveStart)*Math.PI*2*1.55)))+spinW*.08);
+   useBone('lL',Z,-.03*Math.sin(elapsed*.7)+spinW*.10);
+   gltfRoot.updateMatrixWorld(true);
+   useBone('hR',Z,waveW*.22*Math.sin((elapsed-state.waveStart)*Math.PI*2*1.55-.4)+.045*Math.sin(elapsed*1.1)+spinW*.12);
+   useBone('hL',Z,.04*Math.sin(elapsed*.85+.6)-spinW*.1);
+   useBone('hR',X,.035*Math.sin(elapsed*.73));useBone('hL',X,.035*Math.sin(elapsed*.77+.8));
+   // occasional talking to herself
+   if(elapsed>nextIdle&&!state.spinning&&waveW<.01){if(elapsed-state.lastAction>7&&!speech.classList.contains('show'))say(next('idle'),2800);state.lastAction=elapsed+3;nextIdle=elapsed+7.5+Math.random()*5;}
+   controls.update();renderer.render(scene,camera);
+ }
+}
+frame();
+function clamp(v,a,b){return Math.max(a,Math.min(b,v))}
+</script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+Model Information:
+* title:	Alf - Silver Palace (3D Model)
+* source:	https://sketchfab.com/3d-models/alf-silver-palace-3d-model-7980dd2cb5bd42249afb8922594b19e4
+* author:	collector-x (https://sketchfab.com/collector-x)
+
+Model License:
+* license type:	CC-BY-SA-4.0 (http://creativecommons.org/licenses/by-sa/4.0/)
+* requirements:	Author must be credited. Modified versions must have the same license. Commercial use is allowed.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Alf - Silver Palace (3D Model)" (https://sketchfab.com/3d-models/alf-silver-palace-3d-model-7980dd2cb5bd42249afb8922594b19e4) by collector-x (https://sketchfab.com/collector-x) licensed under CC-BY-SA-4.0 (http://creativecommons.org/licenses/by-sa/4.0/)
