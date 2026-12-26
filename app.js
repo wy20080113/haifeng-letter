@@ -1697,7 +1697,7 @@ function frame(now) {
 
 /* Read-only-ish inspection hooks used by the delivery QA scripts. */
 window.__seaV15 = {
-  build: '20261226-1328',
+  build: '20261227-0105',
   state, get ready() { return ready; }, get vrm() { return vrm; }, get camera() { return camera; }, get controls() { return controls; }, get scene() { return scene; }, get renderer() { return renderer; },
   weather, setWeather,
   replyCatalog() { const out = {}; for (const k of Object.keys(replyLists)) out[k] = [...replyLists[k]]; return out; },
