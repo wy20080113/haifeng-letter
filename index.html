@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#83cadb">
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
-<meta name="build" content="20261226-1328">
+<meta name="build" content="20261227-0105">
 <meta name="description" content="海边花间的她，坐下陪你看一会儿海。可自由旋转、触摸互动，听一曲《云端飞》。">
 <title>海风来信 · 此刻，海有风，花正开</title>
 <style>
@@ -47,6 +47,13 @@
     font-size:11px;font-weight:500;letter-spacing:.12em;text-decoration:none;transition:background .25s,transform .25s}
   .paper-link:hover{background:rgba(255,248,233,.82);transform:translateY(-1px)}
   .paper-link i{font-style:normal;font-family:var(--latin);font-size:14px;line-height:1;margin-top:-1px}
+  .top-actions{display:flex;align-items:center;gap:8px;pointer-events:none}
+  .new-link{pointer-events:auto;display:inline-flex;align-items:center;gap:5px;padding:8px 13px;border-radius:999px;text-decoration:none;white-space:nowrap;
+    color:#713d83;background:linear-gradient(135deg,rgba(255,240,248,.76),rgba(232,227,255,.64));border:1px solid rgba(255,243,255,.88);
+    box-shadow:0 6px 20px rgba(91,56,130,.14),inset 0 1px 0 rgba(255,255,255,.6);backdrop-filter:blur(15px) saturate(1.2);-webkit-backdrop-filter:blur(15px) saturate(1.2);
+    font-size:11px;font-weight:600;letter-spacing:.09em;transition:background .25s,transform .25s,box-shadow .25s}
+  .new-link:hover{background:linear-gradient(135deg,rgba(255,244,250,.94),rgba(238,232,255,.86));transform:translateY(-1px);box-shadow:0 8px 23px rgba(91,56,130,.2),inset 0 1px 0 #fff}
+  .new-link .spark{font-family:Georgia,serif;font-size:13px;line-height:1;color:#c04f95;text-shadow:0 0 9px rgba(255,206,236,.9)}
   .weather-btn{pointer-events:auto;display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border-radius:999px;border:1px solid rgba(255,252,238,.78);
     color:var(--ink);background:rgba(255,248,233,.55);box-shadow:0 6px 20px rgba(25,74,83,.1),inset 0 1px 0 rgba(255,255,255,.5);
     backdrop-filter:blur(15px) saturate(1.25);-webkit-backdrop-filter:blur(15px) saturate(1.25);font-size:11px;font-weight:500;letter-spacing:.1em;
@@ -160,10 +167,10 @@
     .hero-copy{max-width:min(460px,50vw)}
   }
   @media (max-width:760px){
-    .topbar{top:calc(16px + env(safe-area-inset-top));left:19px;right:16px}
+    .topbar{top:calc(16px + env(safe-area-inset-top));left:19px;right:16px;gap:7px}
     .brand{gap:8px}.brand svg{width:26px;height:26px}.brand b{font-size:14px}.brand small{font-size:6.5px;letter-spacing:.18em}
-    .paper-link{padding:8px 11px;font-size:10px;gap:5px;letter-spacing:.08em}
-    .weather-btn{padding:8px 10px;font-size:10px;gap:4px;letter-spacing:.05em}.weather-btn .wicon{font-size:13px}
+    .paper-link{padding:8px 9px;font-size:10px;gap:4px;letter-spacing:.06em;flex-shrink:0;white-space:nowrap}.new-link{padding:8px 9px;font-size:10px;gap:3px;letter-spacing:.04em;flex-shrink:0}.new-link .spark{font-size:11px}.top-actions{gap:5px;flex-shrink:0}
+    .weather-btn{padding:8px 9px;font-size:10px;gap:4px;letter-spacing:.05em;min-width:34px;justify-content:center}.weather-btn .wicon{font-size:14px}.weather-btn #weatherLabel{display:none}
     .hero-copy{left:21px;top:calc(71px + env(safe-area-inset-top));max-width:76vw;text-shadow:0 1px 1px rgba(255,251,230,.22),0 0 25px rgba(238,249,238,.22)}
     .kicker{font-size:8.5px;letter-spacing:.20em;margin-bottom:12px;gap:8px}.kicker:before{width:18px}
     h1{font-size:clamp(27px,7.4vw,34px);line-height:1.52;letter-spacing:.06em}
@@ -184,7 +191,7 @@
   }
   @media (max-width:350px){
     .btn{font-size:10.5px;padding:0 10px;height:41px}.btn svg{width:15px;height:15px}.btn.icon-only{width:41px}
-    .topbar{left:13px;right:12px}.brand small{display:none}
+    .topbar{left:13px;right:12px}.brand small{display:none}.new-link>span:last-child{display:none}
   }
   @media (prefers-reduced-motion:reduce){
     .gesture-hint .spark svg,.eq i,.load-flower{animation:none!important}
@@ -209,8 +216,11 @@
       <svg viewBox="0 0 32 32" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M16 5.4C12.6 8.5 12.6 11.7 16 14.5c3.4-2.8 3.4-6 0-9.1ZM16 26.6c-3.4-3.1-3.4-6.3 0-9.1 3.4 2.8 3.4 6 0 9.1ZM5.4 16c3.1-3.4 6.3-3.4 9.1 0-2.8 3.4-6 3.4-9.1 0ZM26.6 16c-3.1-3.4-6.3-3.4-9.1 0 2.8 3.4 6 3.4 9.1 0Z"/><circle cx="16" cy="16" r="2.5"/></g></svg>
       <span class="brand-copy"><b>海风来信</b><small>A LETTER FROM THE SEA</small></span>
     </a>
-    <button class="weather-btn" id="weatherBtn" type="button" aria-label="切换天气：晴朗微风" title="切换天气"><span class="wicon" id="weatherIcon">☀</span><span id="weatherLabel">晴 · 微风</span></button>
-    <a class="paper-link" href="./poster/index.html" target="_blank" rel="noopener" aria-label="打开新版封面海报">打开海报 <i>↗</i></a>
+    <div class="top-actions">
+      <button class="weather-btn" id="weatherBtn" type="button" aria-label="切换天气：晴朗微风" title="切换天气"><span class="wicon" id="weatherIcon">☀</span><span id="weatherLabel">晴 · 微风</span></button>
+      <a class="new-link" href="./alf/" aria-label="切换到星梦新版 Alf"><span class="spark">✦</span><span>星梦新版</span></a>
+      <a class="paper-link" href="./poster/index.html" target="_blank" rel="noopener" aria-label="打开新版封面海报">打开海报 <i>↗</i></a>
+    </div>
   </header>
   <div class="side-note" aria-hidden="true"><b>SEASIDE · DAYDREAM</b><i></i><span>自由视角 · 360°</span></div>
   <div class="gesture-hint" id="gestureHint" aria-hidden="true"><span class="spark"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.8l1.9 6.2a2 2 0 0 0 1.3 1.3l6.2 1.9-6.2 1.9a2 2 0 0 0-1.3 1.3L12 20.6l-1.9-6.2a2 2 0 0 0-1.3-1.3L2.6 11.2l6.2-1.9a2 2 0 0 0 1.3-1.3L12 1.8z"/></svg></span><span>摸摸头，或碰碰她的手</span></div>
@@ -260,6 +270,6 @@
   </div>
 </main>
 <audio id="bgm" src="./music.mp3" loop preload="metadata"></audio>
-<script type="module" src="./app.js?v=20261226-1328"></script>
+<script type="module" src="./app.js?v=20261227-0105"></script>
 </body>
 </html>
